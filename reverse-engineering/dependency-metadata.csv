@@ -1,0 +1,77 @@
+artifact_or_marker,version_or_value,evidence
+androidx.activity_activity.version,1.8.0,Exact APK META-INF version marker
+androidx.annotation_annotation-experimental.version,1.5.0,Exact APK META-INF version marker
+androidx.appcompat_appcompat-resources.version,1.8.0,Exact APK META-INF version marker
+androidx.appcompat_appcompat.version,1.8.0,Exact APK META-INF version marker
+androidx.arch.core_core-runtime.version,UNRESOLVED,Version marker exists but contains a Gradle task expression, not a numeric version
+androidx.cardview_cardview.version,1.0.0,Exact APK META-INF version marker
+androidx.constraintlayout_constraintlayout.version,2.2.2,Exact APK META-INF version marker
+androidx.coordinatorlayout_coordinatorlayout.version,1.1.0,Exact APK META-INF version marker
+androidx.core_core-ktx.version,1.18.0,Exact APK META-INF version marker
+androidx.core_core-viewtree.version,1.0.0,Exact APK META-INF version marker
+androidx.core_core.version,1.18.0,Exact APK META-INF version marker
+androidx.cursoradapter_cursoradapter.version,1.0.0,Exact APK META-INF version marker
+androidx.customview_customview-poolingcontainer.version,1.0.0,Exact APK META-INF version marker
+androidx.customview_customview.version,1.2.0,Exact APK META-INF version marker
+androidx.datastore_datastore-core.version,1.1.3,Exact APK META-INF version marker
+androidx.datastore_datastore-preferences.version,1.1.3,Exact APK META-INF version marker
+androidx.datastore_datastore.version,1.1.3,Exact APK META-INF version marker
+androidx.documentfile_documentfile.version,1.0.0,Exact APK META-INF version marker
+androidx.drawerlayout_drawerlayout.version,1.1.1,Exact APK META-INF version marker
+androidx.dynamicanimation_dynamicanimation.version,1.1.0,Exact APK META-INF version marker
+androidx.emoji2_emoji2-views-helper.version,1.3.0,Exact APK META-INF version marker
+androidx.emoji2_emoji2.version,1.3.0,Exact APK META-INF version marker
+androidx.exifinterface_exifinterface.version,1.4.2,Exact APK META-INF version marker
+androidx.fragment_fragment.version,1.6.1,Exact APK META-INF version marker
+androidx.graphics_graphics-shapes.version,1.0.1,Exact APK META-INF version marker
+androidx.interpolator_interpolator.version,1.0.0,Exact APK META-INF version marker
+androidx.leanback_leanback-grid.version,1.0.0,Exact APK META-INF version marker
+androidx.leanback_leanback-preference.version,1.2.0,Exact APK META-INF version marker
+androidx.leanback_leanback.version,1.2.0,Exact APK META-INF version marker
+androidx.legacy_legacy-support-core-utils.version,1.0.0,Exact APK META-INF version marker
+androidx.lifecycle_lifecycle-extensions.version,2.2.0,Exact APK META-INF version marker
+androidx.lifecycle_lifecycle-livedata-core-ktx.version,2.11.0,Exact APK META-INF version marker
+androidx.lifecycle_lifecycle-livedata-core.version,2.11.0,Exact APK META-INF version marker
+androidx.lifecycle_lifecycle-livedata.version,2.11.0,Exact APK META-INF version marker
+androidx.lifecycle_lifecycle-process.version,2.11.0,Exact APK META-INF version marker
+androidx.lifecycle_lifecycle-runtime-ktx.version,2.11.0,Exact APK META-INF version marker
+androidx.lifecycle_lifecycle-runtime.version,2.11.0,Exact APK META-INF version marker
+androidx.lifecycle_lifecycle-service.version,2.11.0,Exact APK META-INF version marker
+androidx.lifecycle_lifecycle-viewmodel-savedstate.version,2.11.0,Exact APK META-INF version marker
+androidx.lifecycle_lifecycle-viewmodel.version,2.11.0,Exact APK META-INF version marker
+androidx.loader_loader.version,1.0.0,Exact APK META-INF version marker
+androidx.localbroadcastmanager_localbroadcastmanager.version,1.0.0,Exact APK META-INF version marker
+androidx.media_media.version,1.8.0,Exact APK META-INF version marker
+androidx.palette_palette-ktx.version,1.0.0,Exact APK META-INF version marker
+androidx.palette_palette.version,1.0.0,Exact APK META-INF version marker
+androidx.preference_preference.version,1.1.0,Exact APK META-INF version marker
+androidx.print_print.version,1.0.0,Exact APK META-INF version marker
+androidx.privacysandbox.ads_ads-adservices-java.version,1.1.0-beta11,Exact APK META-INF version marker
+androidx.privacysandbox.ads_ads-adservices.version,1.1.0-beta11,Exact APK META-INF version marker
+androidx.profileinstaller_profileinstaller.version,1.4.0,Exact APK META-INF version marker
+androidx.recommendation_recommendation.version,1.0.0,Exact APK META-INF version marker
+androidx.recyclerview_recyclerview.version,1.4.0,Exact APK META-INF version marker
+androidx.room_room-ktx.version,2.8.5,Exact APK META-INF version marker
+androidx.room_room-runtime.version,2.8.5,Exact APK META-INF version marker
+androidx.savedstate_savedstate.version,1.4.0,Exact APK META-INF version marker
+androidx.sqlite_sqlite-framework.version,2.6.2,Exact APK META-INF version marker
+androidx.sqlite_sqlite.version,2.6.2,Exact APK META-INF version marker
+androidx.startup_startup-runtime.version,1.2.0,Exact APK META-INF version marker
+androidx.tracing_tracing-ktx.version,1.2.0,Exact APK META-INF version marker
+androidx.tracing_tracing.version,1.2.0,Exact APK META-INF version marker
+androidx.transition_transition.version,1.5.0,Exact APK META-INF version marker
+androidx.tvprovider_tvprovider.version,1.1.0,Exact APK META-INF version marker
+androidx.vectordrawable_vectordrawable-animated.version,1.1.0,Exact APK META-INF version marker
+androidx.vectordrawable_vectordrawable.version,1.1.0,Exact APK META-INF version marker
+androidx.versionedparcelable_versionedparcelable.version,1.1.1,Exact APK META-INF version marker
+androidx.viewpager2_viewpager2.version,1.1.0-beta02,Exact APK META-INF version marker
+androidx.viewpager_viewpager.version,1.0.0,Exact APK META-INF version marker
+androidx.work_work-runtime.version,2.10.3,Exact APK META-INF version marker
+com.google.android.material_material.version,1.14.0,Exact APK META-INF version marker
+kotlinx_coroutines_android.version,1.10.2,Exact APK META-INF version marker
+kotlinx_coroutines_core.version,1.10.2,Exact APK META-INF version marker
+kotlinx_coroutines_play_services.version,1.10.2,Exact APK META-INF version marker
+AndroidX Media3,1.11.1,Exact DEX version string: AndroidXMedia3/1.11.1
+Android Gradle Plugin,8.12.0,Exact APK META-INF app-metadata.properties
+Kotlin Gradle Plugin,2.2.0,Exact kotlin-tooling-metadata.json; build context needs verification
+Gradle,9.1.0,Exact kotlin-tooling-metadata.json; conflicts with AGP 8.12 compatibility table

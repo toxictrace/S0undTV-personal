@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:enterFadeDuration="@integer/playbutton_enter_in_duration"
+    android:exitFadeDuration="@integer/playbutton_exit_out_duration">
+    <item
+        android:state_pressed="true"
+        android:drawable="@drawable/playerbutton_pressed"/>
+    <item
+        android:state_focused="true"
+        android:drawable="@drawable/playerbutton_focus"/>
+</selector>

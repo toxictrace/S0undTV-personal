@@ -1,0 +1,48 @@
+package p053F7;
+
+import p017B7.InterfaceC0207b;
+import p035D7.AbstractC0367c;
+import p035D7.InterfaceC0368d;
+import p044E7.InterfaceC0434e;
+import p044E7.InterfaceC0435f;
+import p305g7.AbstractC6232n;
+
+/* JADX INFO: renamed from: F7.j */
+/* JADX INFO: compiled from: r8-map-id-288452cfc58b8e65a6f3689b191c972162b5af6c7039568f0ae89966c4dd1624 */
+/* JADX INFO: loaded from: classes2.dex */
+public final class C0555j implements InterfaceC0207b {
+
+    /* JADX INFO: renamed from: a */
+    public static final C0555j f2376a = new C0555j();
+
+    /* JADX INFO: renamed from: b */
+    private static final InterfaceC0368d f2377b = new C0568w("kotlin.Long", AbstractC0367c.d.f1422a);
+
+    private C0555j() {
+    }
+
+    @Override // p017B7.InterfaceC0207b, p017B7.InterfaceC0210e, p017B7.InterfaceC0206a
+    /* JADX INFO: renamed from: a */
+    public InterfaceC0368d mo758a() {
+        return f2377b;
+    }
+
+    @Override // p017B7.InterfaceC0210e
+    /* JADX INFO: renamed from: b */
+    public /* bridge */ /* synthetic */ void mo761b(InterfaceC0435f interfaceC0435f, Object obj) {
+        m2650g(interfaceC0435f, ((Number) obj).longValue());
+    }
+
+    @Override // p017B7.InterfaceC0206a
+    /* JADX INFO: renamed from: f, reason: merged with bridge method [inline-methods] */
+    public Long mo759c(InterfaceC0434e interfaceC0434e) {
+        AbstractC6232n.m31003e(interfaceC0434e, "decoder");
+        return Long.valueOf(interfaceC0434e.mo1949k());
+    }
+
+    /* JADX INFO: renamed from: g */
+    public void m2650g(InterfaceC0435f interfaceC0435f, long j8) {
+        AbstractC6232n.m31003e(interfaceC0435f, "encoder");
+        interfaceC0435f.mo1963p(j8);
+    }
+}

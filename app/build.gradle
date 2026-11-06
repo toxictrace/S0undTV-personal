@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.s0und.s0undtv'
+    compileSdk 37
+
+    defaultConfig {
+        applicationId 'com.s0und.s0undtv'
+        minSdk 23
+        targetSdk 37
+        versionCode 147
+        versionName 'beta_147'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            java.srcDirs = ['src/main/java']
+            res.srcDirs = ['src/main/res']
+            assets.srcDirs = ['src/main/assets']
+            jniLibs.srcDirs = ['src/main/jniLibs']
+            resources.srcDirs = ['src/main/resources']
+        }
+    }
+
+    buildFeatures {
+        buildConfig false
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging false
+        }
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+// The APK contains bundled bytecode for its libraries. The reconstruction candidate
+// currently compiles the extracted Java representation as source instead of also
+// declaring the same libraries from Maven, which would create duplicate classes.
+dependencies {
+}

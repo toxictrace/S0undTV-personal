@@ -1,0 +1,1423 @@
+<!doctype html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <style>
+        html {
+            font-family: 'Segoe UI';
+            font-size: 20px;
+            padding-top: 75px;
+            padding-left: 100px;
+            padding-right: 100px;
+            background-color: #a30f2d;
+            color: white;
+        }
+        h1 {
+            text-align: center;
+            position: relative;
+        }
+
+        hr{
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border: 0; 
+            height: 1px; 
+            background: #333; 
+            background-image: linear-gradient(to right, #ccc, #000000, 0, 77), #ccc);
+        }
+        ul {
+            list-style: disc outside none;
+        }
+        li {
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        a:visited {
+            color : #412b6a;
+        }
+
+        a:link {
+            color:black
+        }
+
+        .legal {
+            text-align: center;
+            position: relative;
+        }
+    </style>
+
+</head>
+
+<body>
+    <center><h4> If you have a question or feedback, head over to the Discord channel: https://discord.gg/zmNjK2S </h4></center>
+    <hr>
+    <h1>beta_147 (2026.10.30)</h1>
+
+    <h3>🚨Important🚨</h3>
+
+    Switching between streams with DPad Left or Right should be very fast &lt; 2sec. If it takes longer, please check whether your device has IPv6 enabled. On the ShieldTV, Settings → Network &amp; Internet → Enable IPv6. In my case this made a huge difference.
+
+
+    <h3>Low latency</h3>
+    <ul>
+        <li>Low latency streams now work. The player starts as close to live as possible.</li>
+        <li>Use the Twitch mobile app as a reference when testing. The stream might not match the app at first, but it will slowly sync up. S0undTV might also be slightly ahead of the Twitch app. </li>
+        <li>The default chat delay is now 0 seconds (it used to be 4)</li>
+        <li><b>IMPORTANT</b> in beta_144 changelog, under the Proxy URL feature, I wrote <i>"Don't use fast_bread=true in the URL, it is not supported"</i>. This is no longer true! You MUST use it, otherwise low latency stream won't work. This means the Proxy URL should look like this: https://eu.luminous.dev/live/${channel}?allow_source=true&allow_audio_only=true<b>&fast_bread=true</b></li>
+    </ul>
+
+    <h3>1440p60</h3>
+    <ul>
+        <li>added 1440p support for the player, if your device supports HEVC (H.265) the app will automatically request this resolution. This is true for Proxy URL, you don't have to add it to the url.</li>
+        <li>VOD: 1440p is available, without region lock. It is under the "Source" quality, so if you care about this, i recommend you to change the default VOD quality in the settings to "Source". You can confirm the resolution in the Stat for Nerds panel.</li>
+        <li>Live streams: 1440p is region-locked, so even if your device supports it, Twitch might not serve it to you.</li>
+    </ul>
+
+    <h3>Player</h3>
+    <ul>
+        <li>Moved the video player to the new AndroidX Media3 library</li>
+        <li>A new screen is shown when the streamer goes offline.</li>
+        <li>Stats for Nerds: new "Latency to streamer" graph below Network Activity.</li>
+    </ul>
+
+    <h3>VOD</h3>
+    <ul>
+        <li>Seek preview: a thumbnail of the video shows where you are seeking to</li>
+        <li>Player controls is on the top of the chat</li>
+    </ul>
+
+    <h3>Settings</h3>
+    <ul>
+        <li>Disable splash screen</li>
+        <p>Settings → General settings → Miscellaneous → Disable splash screen. The S0undTV logo isn't shown while the app starts.
+        <li>Network proxy: added SOCKS5 support</li>
+        <p>Settings → Proxy server → Network proxy → Proxy type: choose HTTP or SOCKS5. Username/password is optional for both. Restart the app after changing it.</p>
+    </ul>
+
+    <h3>Fixes</h3>
+    <ul>
+        <li>Improved Main screen load times, changed row refresh behavior</li>
+        <li>Fixed a possible crash on older devices (Android 6)</li>
+        <li>Fixed a crash when the notification or update service started while the app was in the background</li>
+        <li>Performance improvements for StreamNavigation, PeekView, etc</li>
+    </ul>
+
+    <hr>
+    <h1>beta_146 (2026.10.17)</h1>
+
+
+    <h3>🚨Important🚨</h3>
+    <p>If you click in Settings -> Updates -> Install Beta and the application is crashing, sorry, but you have to sideload beta_146 manually. 146 has the fix for this crash.</p>
+    <p>You have to do this ONCE, after beta_146 every update will be delivered by the app itself.</p>
+    <p>To Sideload the beta_146, install "Downloader by AFTVnews", inside the app, type <font size="6"><b>4492287</b></font> inside the "Enter a URL, Search Term, or <b>Short Code:</b>" field</p>
+
+
+    <h3>Login</h3>
+    <ul>
+        <li>New default "Preferred" login method: device code</li>
+        <li>On your phone or computer, go to the address shown on the screen, log in and enter the code (or scan the QR code). The TV logs in automatically once the code is activated.</li>
+        <li>Your login is refreshed automatically, so you won't have to log in again when the token expires.</li>
+        <li>The previous login method is still available as <b>Login (LAN)</b>.</li>
+    </ul>
+
+    <h3>Fixes</h3>
+    <ul>
+        <li>Fixed a crash when installing an update</li>
+        <li>Fixed a crash on the main screen</li>
+    </ul>
+
+    <hr>
+    <h1>beta_145 (2026.10.12)</h1>
+
+    <h3>Languages</h3>
+    <ul>
+        <li>The app is now translated into 42 languages</li>
+        <li>You can change the language in Settings → General settings → App language. The app restarts to apply the new language.</li>
+        <li>Translations were made with Opus 5.5, so some wording might be off. If you spot something odd in your language, let me know on Discord.</li>
+    </ul>
+
+    <h3>Clips</h3>
+    <ul>
+        <li>Clips row on the channel details page</li>
+        <li>Selecting a clip plays the rest of the row after it, one after another.</li>
+        <li>Top clips row on the game page</li>
+        <li>Off by default. You can turn it on in the Settings -> General settings -> Show/hide rows on Main screen -> Top Clips for this game</li>
+    </ul>
+
+    <h3>Favorite games</h3>
+    <ul>
+        <li>Long press a game card to mark it as a favorite (long press again to remove it)</li>
+        <li>Favorite games get a star and are moved to the front of the followed games row, the same way favorite channels work.</li>
+    </ul>
+
+    <h3>Settings</h3>
+    <ul>
+        <li>Network proxy</li>
+        <p>Besides the proxy URLs, you can now also set a regular HTTP proxy server under Settings → Proxy server → Network proxy. Enter the host and port, and a username/password if your proxy needs one.</p>
+        <p>Only the stream playback is routed through the proxy (the stream/VOD/clip requests and the video itself). Everything else, like the Twitch API, chat and images, connects directly.</p>
+        <p>Restart the app after changing these settings.</p>
+        <p>This was not tested, if experiencing any issues, please give some feedback</p>
+        <li>Backup &amp; Restore</li>
+        <p>You can export your settings, filters, favorites and VOD history to a file in the Downloads folder, and import them again later, for example on another device. Your login and the proxy password are not included.</p>
+    </ul>
+
+    <h3>Fixes</h3>
+    <ul>
+        <li>Fixed a notification crash on Android 14 and newer</li>
+        <li>Fixed the order of video qualities</li>
+        <li>Emotes use less memory</li>
+    </ul>
+
+    <hr>
+    <h1>beta_144 (2025.12.28)</h1>
+
+    Hi! I'm not 💀, just lazy!
+
+    <h3>Settings</h3>
+    <ul>
+        <li>Proxy URL</li>
+        <p>This setting has been changed. As you might have noticed, my method of ad blocking stopped working a while ago, so to address this, I’ve revised this setting.</p>
+        I’ve added three custom proxy server options. You can use whichever proxy server you want. Since I don’t operate any servers, I won’t include any preconfigured or well-known servers. However, you can find a few here:
+        <br>
+        <code>https://github.com/2bc4/streamlink-ttvlol?tab=readme-ov-file#known-compatible-public-proxy-servers</code>
+        <br>
+        In my testing, only Luminous proxies are usable. If the stream doesn’t start, it’s because of the proxy.
+        <p>The URL should look like this: <code>https://myproxyserver.com/${channel}</code>.  <b>${channel}</b> will be replaced by the app. </p>
+        <p>Using Luminous as a real-world example: <code>https://eu.luminous.dev/live/${channel}?allow_source=true&allow_audio_only=true</code></p>
+        <p>Don't use <b>fast_bread=true</b> in the URL, it is not supported</p>
+    </ul>
+
+
+    <hr>
+
+    <h1>v1.5.10 (2024.05.20)</h1>
+
+    <h3>Deep Link support added</h3>
+    <ul>
+        <li>To open a live stream: s0undtv://stream/<b>&lt;channel's name&gt;</b>, exp: s0undtv://stream/lirik</li>
+        <li>To open a VOD: s0undtv://vod/<b>&lt;VOD Id&gt;</b>, exp: s0undtv://vod/1199379108</li>
+    </ul>
+
+    <h3>General</h3>
+    <ul>
+        <li>'Paste token link' field is hidden by default on the 'Login (Preffered)' activity while using the Google Play version of the app. If you need it, you can turn it back on from the settings. Settings -> Device specific settings -> Show 'Paste token' field</li>
+    </ul>
+
+    <h3>Fix:</h3>
+    <ul>
+        <li>VOD: fixed an issue when VODs published after May 16 did not play</li>
+        <li>Search: reduced the search result count to 5, which ironically improves the "quality" the 🟪🐍's search results. 🤷‍♂️ </li>
+        <li>VOD: sub-only VODs Source resolution should be available</li>
+    </ul>
+
+    <hr>
+    <h1>v1.5.9 (2023.11.11)</h1>
+
+    <h3>Fix:</h3>
+    <ul>
+        <li>Slow BTTV animated emotes after a while</li>
+    </ul>
+
+    <hr>
+    <h1>v1.5.8 (2023.11.04)</h1>
+
+    <h3>Settings:</h3>
+    <ul>
+        <li>Chat: new font sizes added</li>
+        <li>Chat: new emote sizes added</li>
+    </ul>
+
+    <h3>Fix:</h3>
+    <ul>
+        <li>7TV emotes</li>
+        <li>Peekview Audio issue (Thanks t430anc)</li>
+        <li>Stream navigation preview card don’t get hidden when controls are toggled rapidly (Thanks takoid)</li>
+        <li>Channel Follow state correctly shows</li>
+        <li>In case of a Raid the stream switches over to the target channel</li>
+        
+    </ul>
+    
+    <hr>
+    <h1>v1.5.7 (2023.07.28)</h1>
+
+    <h3>Settings:</h3>
+    <ul>
+        <li>Chat: Hide deleted messages: this setting got a new option, change the removed message color to grey and italic. Your previous setting was reset to the default.</li>
+    </ul>
+
+    <h3>Fix:</h3>
+    <ul>
+        <li>VOD chat: Timestamp setting was not respected. (Thanks Tears!) </li>
+    </ul>
+
+    <hr>
+    <h1>v1.5.6 (2023.07.27)</h1>
+    <h3>Stream:</h3>
+    <ul>
+        <li>Auto stream refresh: previously added feature didn't work well (as expected), so I've fixed it. Also added a few options in the settings. The app tries to reconnect 5 times, the timeout between tries is customizable, but 5 seconds is the default. </li>
+        <ul style="list-style-type: none;">
+            <li>- <b>Normal mode (default)</b>: Before the refresh, it checks if the streamer is still online. Use this if you have a good internet connection. This should handle those moments when the streamer has a small "F".</li>
+            <li>- <b>"Aggressive" mode</b>: It will restart the stream regardless if the streamer is online or not. Use this if you have a BAD or spotty internet connection. This also means if the stream ends normally it will still try to reconnect.</li>
+        </ul>
+    </ul>
+
+    <h3>Settings:</h3>
+    <ul>
+        <li>Chat: Show Timestamp</li>
+        <li>Stream: Stream auto refresh</li>
+        <li>Stream: Keep the screen on (off by default): previously the app kept the display wake even when the stream stopped. With this setting, you can control this behavior. If it's ON, it will keep the display awake all the time (old behavior), if it's OFF, it will be controlled by your TV's display timeout / screen saver.   </li>
+        <li>Stream: Stream Navigation settings have their own sub-menu, nothing new here.</li>
+    </ul>
+
+    <h3>Fix:</h3>
+    <ul>
+        <li>Followed channel is back. Streamer's follower count is removed, also the banner image is no longer accessible inside the Streamer's profile. </li>
+    </ul>
+
+    <h3>Known issues:</h3>
+    <ul>
+        <li>VOD: video quality can stuck at 480p30 for certain devices. Right now, you either set it to higher quality manually every time or set the quality to 'Source' in the VOD video quality settings.</li>
+    </ul>
+    
+    <hr>
+    
+    <h1>v1.5.5 (2023.05.31)</h1>
+    <h3>Fix:</h3>
+    <ul>
+        <li>Source error issue.</li>
+    </ul>
+    
+    <hr>
+    <h1>v1.5.4 (2023.05.06)</h1>
+    <h3>Stream:</h3>
+    <ul>
+        <li>Auto stream refresh: if the stream stopped, but the Streamer is still online the app automatically refreshes the stream. One attempt right after the 'Stream stopped' message, and 4 more times with 3 seconds of delay between each attempt. I couldn't test it properly, because it's a bit difficult. If you're experiencing any weird behavior report to: Discord -> Forum -> "Retry on failed stream/source error"</li>
+    </ul>
+
+    <h3>Fix:</h3>
+    <ul>
+        <li>Various rows didn't loaded (exp.: Followed Channels), VOD chat stopped. </li>
+    </ul>
+
+    <h3>Blog time!</h3>
+
+    Twitch recently deployed a tool to combat bots. This broke some functionality of the app. They did this months ago, but the app was not affected by it, until now. I've managed to fix it with the cheapest and fastest solution, but I wouldn't be surprised if this "fix" will last for a few days, or weeks. 
+    <br>
+    <br>
+    I would like to take the opportunity to remind all of you that with every day we're getting closer and closer to the point where it's not possible FIX things. I might have to cut back on features, and those won't come back. And there <b>WILL</b> be a time when watching Live Streams and VOD won't be possible anymore in the app. I'm not here to fearmonger, this is just a reality check, a reminder. I'm living with this fact for 2-3 years now. 
+    <br>
+    <br>
+    But until then, have fun, and enjoy the ride!
+
+    
+    <hr>
+    <h1>v1.5.3 (2023.04.17)</h1>
+
+    <h3>Fix:</h3>
+    <ul>
+        <li>Fix for VODs, which I managed to break in the rush! (Thanks Ersan)</li>
+    </ul>
+
+
+    <hr>
+    <h1>v1.5.2 (2023.04.17)</h1>
+
+    <h3>Stream:</h3>
+    <ul>
+        <li>Bottom bar: 'Send chat message' button got a long press function: It opens a QR code which will open the Official app in 'Chat Only' mode</li>
+        <li>Volume Control: volume steps changed from linear to exponential</li>
+    </ul>
+
+
+    <h3>Settings</h3>
+    <ul>
+        <li>Stream, Stream Navigation: Show the Bottom Bar when you switch between Streams (ON by default)</li>
+    </ul>
+    <h3>Fix:</h3>
+    <ul>
+        <li><b>Fixed live streams</b></li>
+        <li>Chat: slightly improved chat performance on low end devices</li>
+        <li>VOD chat: show/hide Sub/Gifted Sub message settings are correctly respected (Thanks ja_som)</li>
+    </ul>
+
+    <hr>
+    <h1>v1.5.1 (2023.03.15)</h1>
+
+    <h3>Fix:</h3>
+    <ul>
+        <li>Fixed a bug that made the UI slow and laggy, also caused slow stream startup in a rare case (Thanks Ersan)</li>
+        <li>Chat: FFZ emote fix</li>
+        <li>Chat: 7TV emote fix</li>
+        <li>'Recent messages' service working again</li>
+        <li>VOD: sub-only VODs should be playable once again</li>
+        <li>Chromecast: Multiview should correctly open when long pressing on a card in the PeekView. This will work on other devices if they had a similar issue.</li>
+        <li>Chromecast: resolution didn't go beyond 480@30 in Auto quality</li>
+    </ul>
+    
+    <hr>
+    <h1>v1.5 (2023.01.04)</h1>
+
+    <h3>Following streamer / game is back!</h3>
+    <ul>
+        <li>... sort of</li>
+        <li>You will need to use official app to actually do the follow/unfollow</li>
+        <li>Clicking the Follow 🤍 button will open a QR code, reading it should open the official app</li>
+    </ul>
+
+    <h3>Notification</h3>
+    <ul>
+        <li>New notification type added: Detailed, it has the channel's name, badge image and the current stream title</li>
+        <li>Optional: "Display over other apps" permission added. <br> 
+            Since Android Oreo and up, <b>Notification duration</b> was broken due to API changes. Granting this permission will restore this feature.</li>
+        <li>On FireOS you have to grant the permission manually though ADB: 'adb shell appops set com.s0und.s0undtv SYSTEM_ALERT_WINDOW allow'</li>
+        <li>Animation Style added (only for Android Oreo and up) (permission needed). Name of the animation and the actual animation can missmatch on custom android OSs.</li>
+    </ul>
+
+    <h3>Stream</h3>
+    <ul>
+        <li><b>Low latency <i>LITE ™</i> mode added: it's not on par with the official app, around 2-4sec behind.</b></li>
+        <li>Bottom bar: Swap Audio button renamed to Volume Control (represented with a speaker icon). From now on, you can use it all the time - previously you could only use it when the MultiView was active. Why would you want to control a stream volume when your device has it's own volume control? Let's say you want to stream music and watch a stream muted or on a lower volume.</li>
+    </ul>
+
+    <h3>Chat:</h3>
+    <ul>
+        <li>Full 7TV emote support</li>
+        <li>Updated "User-Type Chat Badges"</li>
+    </ul>
+
+    <h3>VOD:</h3>
+    <ul>
+        <li><b>You can open sub-only VODs regardless if you're subbed or not</b></li>
+        <li>Playback speed added</li>
+        <li>Vod Chapters added (tip: Long press on the button sets the playback speed to 1x)</li>
+    </ul>
+
+    <h3>Settings:</h3>
+    <ul>
+        <li>Stream: Show/hide incoming raid notification.<br><br>
+            On top of this, i've added a filter that ignores the raid notification if the raid's viewer count is <= 3. This is to combat "1 viewer andy raids" spam. </li>
+        <li>Chat: Chat background opacity: you can set this in the Settings or change it with the Remote Shortcut. You can't access it from the UI, <b>YET</b>.  </li>
+        <li>Stream: Remote shortcuts: Chat background opacity</li>
+        <li>Device specific settings: No Peekview card selection animation. When a card is selected and the inside of the card plays a video correctly, but the outer edge acts weirdly, lags behind with the playback. Amazon devices has this issue, for them it's ON by default. If you experience similar issues on your device, turn this ON.</li>
+        <li>Proxy server: Tokyo proxy server added for our 720p Korean frog frens  <img src="https://cdn.frankerfacez.com/emote/425196/4" alt="" height="30" width="40">.  So they can get 1080p once again. 
+        <br>P.S.: only use it when you actually need it.</li>
+        <li>Stream - Buffering settings removed</li>
+    </ul>
+
+    <h3>Context menu</h3>
+    <ul>
+        <li>Menu button (3 horizontal lines) will open the Context Menu. LONG PRESS Back button is still an option, if you don't have a Menu button.</li>
+    </ul>
+
+    <h3>Standalone</h3>
+    <ul>
+        <li>Beta: a newly installed Beta version will default to the 'Beta' 'Update channel', previously it defaulted to 'Stable'.</li>
+    </ul>
+
+    <h3>Fix:</h3>
+    <ul>
+        <li><b>Login: previously the app asked for re-login even when it wasn't necessary.</b></li>
+        <li><b>Login (web): fixed, but this won't change the fact that it's still "Login (Preferred)" is the recommended way to login</b></li>
+        <li><b>Chat: raid event correctly switches over to the raid's target channel</b></li>
+        <li><b>VOD: Chat should be visible once again</b></li>
+        <li>Recommendation channels: empty rows will be correctly empty, instead of showing outdated cards (Thanks p0k33m0n)</li>
+        <li>Settings: Changing the theme should restart the app once again</li>
+        <li>Peekview: sometimes it stuck and stopped loading new elements (Thanks Dev8)</li>
+        <li>VOD: if the channel didn't had custom sub icons, sub messages didn't showed up in chat (Thanks alchemistfm)</li>
+        <li>VOD: Chat stopped and didn't loaded new messages on low chat activity channels in a rare case</li>
+        <li>Followed Channels: fixed a bug which caused the most recently followed channel didn't showed up in the list</li>
+        <li>Fixed the black screen when the app is resumed from the background but the streamer is offline</li>
+        <li>When a language row was opened, StreamNavigation incorrectry treated this as a Game category row, instead of a Language row. (Thanks Harlock)</li>
+        <li>Peekview: if a streamer changed the Game category during the stream, Peekrow's Game row showed the previous game instead of the newly set one.</li>
+        <li>Peekview: Top Games shows viewer count</li>
+        <li>Stream: correctly show if the Stream is offline</li>
+        <li>Channel profile: 'Past Broadcast', 'Highlights' and 'Uploaded' VOD rows load correctly in all situations</li>
+        <li>Chat:'INVALID NICK' message after first install / update </li>
+        <li>Top Games row: it can show more then 100 elements</li>
+        <li>Fixed a crash, when the user logged out and tried to log back in</li>
+        <li>Rows didn't load new items in a case when the user used extensive amount of filtering (Thanks Dev8)</li>
+        <li>Search: multi word search queries (Thanks tony67893)</li>
+        <li>Mobile: Phone notch support is back</li>
+        <li>Mobile: Auto rotate should work correctly in landscape mode</li>
+    </ul>
+
+    <hr>
+    <h1>v1.4.2 (2022.06.11)</h1>
+      
+    Next version with proper fixes and features is in the works.
+    <h3>Fix:</h3>
+    <ul>
+        <li>xQc's FFZ emote fix</li>
+    </ul>
+
+
+
+    <hr>
+    <h1>v1.4.1 (2022.03.18)</h1>
+
+    <h3>Fix:</h3>
+    <ul>
+        <li>Ads</li>
+    </ul>
+
+    <hr>
+    <h1>v1.4 (2022.02.27)</h1>
+
+
+    ✅ shows the changes since RC_1
+
+    <h3>Twitch API changes:</h3>
+    <ul>
+        <li><b>You MUST be logged in to use the app in the future!</b></li>
+        <li><b>Following channels not working anymore.</b> <i>Twitch: Today, we are announcing that we will permanently shut down the Follow Channel, Unfollow Channel, Create User Follows and Delete User Follows endpoints in the Twitch API and V5 on July 27, 2021.</i> They did this to combat "Follow bots". </li>
+    </ul>
+
+    <h3>
+        Removed / changed features due to API changes:
+    </h3>
+    <ul>
+        <li>Featured row</li>
+        <li>Global viewer / streamer counter</li>
+        <li>✅ Past Broadcast</li>
+        <li>✅ Channel Profile: previously you could see if the selected channel is hosting someone. This has been removed.</li>
+    </ul>
+
+    <h3>General:</h3>
+    <ul>
+        <li>New login method has been added, you can find under it the "Login (Preferred)" button on the home screen. As the name suggests this is the recommended way to login into the app from now on. With this you can login using ANY web browser on the same WIFI network, this means you can use your phone/tablet/laptop/desktop/fridge. If you're on a phone/tablet, you don't need an other device, just follow the instruction, login to twitch, copy the link, in your browser switch back to the login page, paste the link, press Submit and the app will be logged in, when you switch back to it. As a backup i've kept "Login (Web)" option, which was the old login method.</li>
+        <li>Context Menu (Long press BACK on a card): Add, Remove to/from History buttons added. You can use the 'Add to History' as a "bookmarking" tool. Let's say you browse through a row of streams, you find something interesting, but you don't want to watch it immediately. You can add it to the History, and later on it will be in the Live Stream History. Using 'Add to History' on a stream in the Live Stream History moves the stream to the front of the row.</li>
+        <li>Updated ExoPlayer to 2.15.0</li>
+    </ul>
+
+    <h3>Live Stream History</h3>    
+    <ul>
+        <li>A new row is added to the Main screen and the Peekview, this row contains the previously opened live streams</li>
+        <li>As the name suggests, it only shows the <b>currently</b> live streams</li>
+        <li>Stream Navigation (Dpad LEFT/RIGHT) works with these row items, but the selected stream will be not re-added to the History</li>
+    </ul>
+
+    <h3>Stream:</h3>
+    <ul>
+        <li>Bottom bar: how long you're watching a stream is now visible, it's next to the Streamer's Up Time.</li>
+    </ul>
+
+    <h3>Context Menu:</h3>
+    <ul>
+        <li>✅ Button added to Favorite (⭐) channels</li>
+        <li>As a reminder you can open the Context Menu by LONG pressing the BACK button on any card. <i>Pick a card, any card!</i>💿</li>
+    </ul>
+
+    <h3>✅ Past Broadcast changes:</h3>
+    <ul>
+        <li>Due to API changes the PB row's behavior has changed. With the old API only one request was necessary to grab all your followed channel's new VODs. With the new, i have to make a request for each of your followed channels. So if you follow 150 channels, that would be 150 API requests. This is just dumb!</li>
+        <li>From now on, the app only gets the Past Broadcast for those channels that you Favorite (⭐). There is no limit on how many channels you can Favorite, but be sensible for the aforementioned reason. </li>
+        <li>The row will have the last 5 VODs for each streamer</li>
+        <li>I might explore an option to grab the PB for all of your followed channels, automatically update it exp.: once every day</li>
+    </ul>
+
+
+    <h3>Chat:</h3>
+    <ul>
+        <li>7TV emote support</li>
+        <li>Twitch GIF emote support added</li>
+        <li>Chatter's name is bold</li>
+        <li>New default Chat height added (Horizontal chat, 10%, 15%)</li> 
+        <li>New Chat mode: Horizontal chat: Chat will be 1 chat message height, full screen width and messages are scrolling to left->right or right<-left depending on if the chat was originally on the left or the right side of the screen</li>  
+        <li>Long pressing on a message will automatically opens the 'Send chat message window', with user's @Name as a mention. If the send chat window is already open, it just adds the @Name to the text field. Targeted usage: mouse or touch</li>
+        <li>'recent-messages' service added: <i>"Normally, on Twitch chat, you can't see any messages that were sent before you joined a certain channel's chat. This service fills that gap. It continuously listens to a large number of channels - and when somebody wants to open a channel's chat, their chat client can use this service to fetch a list of recent messages."</i></li>
+        <li>more info: https://recent-messages.robotty.de/</li>
+        <li>It's OFF by default, you have to manually Opt-in to use this service. This is the request of the service's developer.</li>
+        <li>Highlight message support (used with Channel points)</li>
+    </ul>
+
+    <h3>PeekView:</h3>
+    <ul>
+        <li><b>CHANGE: affecting PeekView and the MultiView interaction!</b></li>
+        <li>From now on, selecting a stream (with single click) in PeekView will <b>always</b> open in the Main view, selecting a stream (with long press) will <b>always</b> open in the MultiView.  </li>
+        <li>Previously this worked like: if no MultiView was visible, single click opened the stream in the Main view. If MultiView was visible, single click always opened the selected stream in the MultiView.</li>
+        <li>The point of this change, to unifiy the experience. Single click will always do the same thing, just like long press. Also depending on the press delay you can decide where the stream should open when the MultiView is visible.</li>
+    </ul>
+    <h3>Settings:</h3>
+    <ul>
+        <li><b>Remote shortcuts: DPad Left, Right and Down are now customizable.</b></li>
+        <li>General: Live Stream History: Clear History</li>
+        <li>General: Stream Preview: Preview quality added (720p, 480p, 360p) The setting won't be applied immediately</li>
+        <li>General: Favorites in front of Followed streams: Your 'Favorited'(⭐) channels will be in front of the Followed streams section.</li>
+        <li>General -> Filtering: Filter out rerun streams</li>        
+        <li>Stream: PeekView: Preview quality added (720p, 480p, 360p)</li>
+        <li>Stream: Stream settings / VOD settings: max 480p added. Your previous setting is reseted</li>
+        <li>Chat: new Default Chat Height values (Horizontal chat, 10%, 15%)</li>
+        <li>Chat: new Default Chat Width values (400, 450, 500, Screen width). 'Screen width' can be only accessed if it set to default and the size cannot be changed in the player.</li>
+        <li>Chat: Use 'recent-messages' service added</li>
+        <li>Chat: Chatbox vertical position added</li>
+        <li>Application info: User ID added. It helps me to identify you in my logs when you report an issue on Discord</li>
+    </ul>
+
+    <h3>Standalone version:</h3>
+    <ul>
+        <li>Standalone version is finally released, you can find it at https://github.com/S0und/S0undTV/releases</li>
+        <li>This version has it's own Auto Update system, which you can control in the Settings -> Updates menu.</li>
+        <li>Only the standalone version has the Auto update system, Google Play version does not, due to Term of Service rules</li>
+        <li>You can switch to the Beta build any time, but to recieve updates you have to change the "Update channel" to "Beta".</li>
+        <li>Future Beta versions will be published ONLY in the standalone version</li>
+    </ul>
+
+    <h3>Fix:</h3>
+    <ul>
+        <li>Chat: chat didn't scrolled in a certain case after "SwapChat"</li>
+        <li>Chat: messages didn't show up with default sub icon</li>
+        <li>Chat: during a "SwapChat" the chat message was sent to the incorrect chat. It's always sent to the currently visible.</li>
+        <li>Chat: chat didn't worked on stream startup in a specific case</li>
+        <li>Chat: Ctrl+C and Ctrl+V should works properly in the chat box without affecting the UI</li>
+        <li>Chat: Swap chat: maintain swapped chat while navigating between streams on the Main view. Chat view still resets itself after closing the MultiView or swapping the Streams. </li>
+        <li>Chat: the chat view is in front of the 'Modify Chat' info screen</li>
+        <li>Chat: Chat stopped if no new messages were sent to the channel for multiple minutes</li>
+        <li>Reduced the app's memory footprint, also fixed a previously introduced memory leak</li>
+        <li>Stream: rare 'Stream stopped' state when switching back to the app while the streamer was still live</li>
+        <li>Stream: Fast Forward (⏩) won't reset your currently selected video quality settings (Thanks ntelas)</li>
+        <li>Channel/Game Filtering: incorrectly added the first element in the list (Thanks Bakin)</li>
+        <li>Stream: Search: opening a channel profile and then opening a currently live stream from the profile should work correctly</li>
+        <li>Stream/VOD: switching away from the app and relaunching it from the Android TV homescreen should correctly resume the previous Stream / VOD</li>
+        <li>✅ Shield: "Experience 9.0": opening a MultiView window should work all the time</li>
+        <li>✅ Recommendation channels: Followed or Top streamers row randomly disappeared from your Android TV's home screen</li>
+    </ul>
+
+   <h3>Known issues:</h3>
+    <ul>
+        <li>✅ Stream Navigation: only works for the first 100 streams and unable to switch channels "infinitely". This will be fixed in an upcoming patch.</li>
+    </ul>
+    <hr>
+
+    <h1>v1.3.10 (2021.01.13)</h1>
+
+    <h3>General:</h3>
+    <ul>
+        <li>Context Menu: added a context menu for the Stream, Game and Channel cards. LONG PRESS BACK button opens it. You can quickly follow, open Channel Profile or Filter out cards.</li>
+    </ul>
+
+    <h3>Stream:</h3>
+    <ul>
+        <li>Search button added. On the keyboard 'K' button opens it.</li>
+        <li>'Save VOD resume position' button added. This used to be only accessable through Remote Shortcuts</li>
+    </ul>
+    <h3>Chat:</h3>
+    <ul>
+        <li>Increased the default emote size, which you can change in the settings.</li>
+        <li>Slightly changed the chat message alignment</li>
+    </ul>
+
+    <h3>Settings:</h3>
+    <ul>
+        <li>Chat: Change Emote size</li>
+        <li>Remote shortcut: Search</li>
+        <li>General: Filter channels, categories: you can filter out specific channels or categories. 'Filter categories' also filters out streams that "plays" those categories. This means you can wipe out those categories on the whole platform.</li>
+        <li>Stream settings / VOD settings: Default Stream video quality: two new options added, Auto (max 1080p), Auto (max 720p). The resolution can switch below these, but can't go above</li>
+        <li>Device specific settings: If MultiView or PeekView Previews are not showing AND you don't see an error message in the view, this might help. It's ON by default on Amazon and Philips devices. If you have this issue and this fix solves it and your device manufacturer is something else, please contact me, so i can add it.</li>
+        <li>Device specific settings: Moved "Peekview Previews Compatibility mode" into this category. If the previous fix helps, you might need this.</li>
+    </ul>
+
+
+    <h3>"Mobile support":</h3>
+    <ul>
+        <li>Added touch controls to the Player, so you can access the majority of the features</li>
+        <li>Double tap: opens the bottom bar</li>
+        <li>Long press: send a BACK key event</li>
+        <li>In the Peekview: to scroll Up/Down you have to select a card, and do the Up/Down gesture but NOT on the Peekview itself, but above it. So for these gesture don't touch the Peekview itself.</li>
+        <li>Longpress Up/Down/Left/Right doesn't work</li>
+        <li>Optimized the player size for custom resolutions and notches</li>
+        <li>I've preapplied a few settings specifically for touch support</li>
+        <li>Main screen is still designed for TVs, so touch navigation is cumbersome.</li>
+    </ul>
+
+    <h3>Fix:</h1>
+    <ul>
+        <li>Fix for "Stream stopped" issue. Btw nice timing Twitch, or should i say, pretty PogChamp? <img src="https://cdn.betterttv.net/emote/5c548025009a2e73916b3a37/3x" alt="" height="30" width="30"></li>
+        <li>Multiview and Peekview preview fix for Amazon and Philips devices</li>
+        <li>Chat: Open keyboard with the Chat window: this setting works with Gboard, so if it's OFF, Gboard won't open.</li>
+        <li>VOD Auto hide: did not worked since 2021</li>
+        <li>Multiview's chat did not start after switching back to the app</li>
+    </ul>
+
+    <h3>Standalone version:</h3>
+    <ul>
+        <li>I will release a new version of app for those who don't have access to Google Play Store</li>
+        <li>The only difference is that version will have it's own Auto Update system, similar how SmartTubeNext works</li>
+        <li>The Google Play Store version cannot contain any 3rd party auto update system (it's against the TOS), so it has to be a separate variant</li>
+        <li>It will be avaiable on Discord or at www.github.com/S0und/S0undTV/releases </li>
+        <li>For Aptoide users: i will upload the standalone version there, and from now on that's how the app will be updated.</li>
+    </ul>
+
+
+    <hr>
+    <h1>v1.3.9 (2020.12.06)</h1>
+
+    <h3>Stream:</h3>
+    <ul>
+        <li>"Precise" chat height and width modification: activating the "Change chat size and position" button <img src="resize_chat.png" alt="" height="36" width="30"> and with CENTER button you can toggle to the "Precise" mode. DPAD Left/Right/Up/Down to modify the chat. BACK to close this window.</li>
+        <li>Volume Control for Multiview: Swap Audio <img src="swap_audio2.png" alt="" height="30" width="30"> on the UI has been replaced by Volume Control of MultiView. If MV is active, you can open a UI to control both stream's volume. LONG press DPAD_DOWN still just swaps the audio. A separete Remote Shortcut is added for the new Volume Control UI.</li>
+    </ul>
+
+
+    <h3>Settings:</h3>
+    <ul>
+        <li>Chat: Default Chat width</li>
+        <li>Stream: Press BACK twice to close the Stream: since this feature was really popular <img src="https://cdn.frankerfacez.com/emoticon/218860/2" alt="" height="21" width="8">, it's a setting now, and it's OFF by default </li>
+        <li>Remote Shortcuts: Volume Control for MultiView</li>
+        <li>Miscellaneous: Skip Tutorial: the tutorial can cause issues on some devices / configurations</li>
+    </ul>
+
+    <h3>Fix:</h3>
+    <ul>
+        <li>Mibox: the audio sync actually works this time</li>
+        <li>Stream: after a resolution drop the player didn't swiched back to a higher resolution</li>
+        <li>Recommendation channels: should update more reliably</li>
+        <li>Fixed a crash during VOD playback</li>
+    </ul>
+    <hr>
+
+    <h1>v1.3.8 (2020.11.25) </h1>
+
+
+    <h3>General:</h3>
+    <ul>
+        <li>Dark grey is the default theme color, for new users</li>
+        <li>Game card size slightly reduced (by 10%) on the Main screen</li>
+        <li>Updated ExoPlayer to 2.12.1</li>
+        <li>Previously added Turbo login was removed, due to API changes, i need time to figure out a way to use it again. Because of this, i logged you out if use used Turbo.</li>
+    </ul>
+
+    <h3>Stream</h3>
+    <ul>
+        <li>*NEW*: MultiWatch: a new mode to watch two streams at the same time, with both stream's chat visible on the sides. If you have multiview active, the VideoSize button <img src="video_size2.png" alt="" height="25" width="31"> turn into this icon <img src="multiwatch.png" alt="" height="25" width="31"> You can activate this mode either with this icon, or the VideoSize remote shortcut. In the next update i will a add better stream volume control.</li>
+        <li>Stream navigation preview cards: switching between streams with DPAD_LEFT / RIGHT the previous and the next stream's preview card is shown. This way you can see what will be the next stream, if you are keep switching.</li>
+        <li>Stream navigation: it works with the Multiview as well. To activate it, <b>Long press</b> DPAD_LEFT / DPAD_RIGHT or CHANNEL_UP / CHANNEL_DOWN</li> 
+        <li>Stream navigation: flipped CHANNEL_UP and CHANNEL_DOWN remote button functionality. CHANNEL_UP goes "left side" (higher viewer count), CHANNEL_DOWN goes the "right side" (lower viewer count)</li>
+        <li>Show/Hide Chat button: it gains a new ability if the Multiview is active. <b>Long pressing</b> the button, you can toggle between the two chats. There is a new remote shortcut for this.</li>
+        <li>Multiview: if you switch multiview to full screen (DPAD_DOWN while the multiview is active), bottom bar will show the correct stream information, chat.</li>
+    </ul>
+
+    <h3>Chat</h3>
+    <ul>
+        <li>Switched chat from IRC to WebSockets. Chat is more "responsive" now (turns out there is difference between the two). If you had trouble seeing chat in the past, this should solve this. If you see an Authentication error in chat, you have to re-login.</li>
+        <li>Multiview also joins chat.</li>
+        <li>Channel mode is visible in chat or in the send chat message window</li>
+        <li>Animated GIF library is replaced, if you had issues with the GIF emotes in the past and turned that option off, turn it back on.</li>
+    </ul>
+
+    <h3>Settings</h3>
+    <ul>
+        <li>Device specific settings: this new menu will contain the device specific fixes</li>
+        <li>Device specific settings: Mibox: this fix applies to MIBOX3 and MIBOX4 automatically. These devices have an issue, when a non standard resolution (exp. 900p) is being played, the audio goes out of sync. This fix removes the non standard resolutions from Auto quality, so the player can't select non-standard resolution, so the audio won't go out of sync. Someone mentioned it on Discord that Android 9 OS update will fix this. If that happens you can turn this off. </li>
+        <li>General -> Stream language row: Make the Language row the first row inside Game category. PeekView also follows this setting.</li>
+        <li>Remote shortcuts: Swap chats added</li>
+        <li>Remote shortcuts: Play/Pause added</li>
+        <li>Remote shortcuts: Menu button added. Tip: On the NVIDIA Shield you can Customize the Menu button. Personally i've changed it to short: "Menu" command, long: "Long press Menu", double press: Open Settings. You need to be on the lastest Shield update!</li>
+        <li>Stream: Show stream navigation preview cards</li>
+        <li>Stream: Show stream navigation cards for Multi view</li>
+        <li>Stream: Show Preview cards when you open the Bottom bar</li>
+        <li>Stream: Show the thumbnail part of the preview card</li>
+        <li>Stream: Viewbot / embeded stream detector. This is for fun, don't keep it on, because it slows down the BottomBar</li>
+    </ul>
+
+    <h3>Fix:</h3>
+    <ul>
+        <li>Followed Game section is working again</li>
+        <li>Multiple Twitch API change related issues</li>
+        <li>Recommendation channels shows the correct preview image (Thanks Jman100) This was fixed in a previous version</li>
+        <li>FireTV: fixed "Stream stopped" issue when you tried to watch specific type of games. Exp.: Pokémon, TrackMania2, new SpongeBob (Thanks Dev8 and SalmonMax)</li>
+        <li>VOD past broadcast didn't loaded more then a 100 streams (Thanks Athey)</li>
+        <li>App won't restart if you turn on or off your Bluetooth keyboard</li>
+        <li>Chat: replaced the gif emote library. This should fix that rare bug, when multiple gif emotes were played on the same emote</li>
+        <li>Tutorial crashed when the system language is set to a "right to left" language like Arabic. In this case i had to disable the tutorial, this is a framework issue. The tutorial still works with LtR languages. (Thanks Nomad)</li>
+        <li>Fire TV: Search is working now</li>
+        <li>Stream Category: ability to follow a game has been removed.</li>
+    </ul>
+
+    <hr>
+    <h1>v1.3.7.4 (2020.11.06)</h1>
+    <ul>
+        <li>New login option: login with Turbo, check the 30days option. You might have to relog every 30 days. Please, only use this option if you actually have a Turbo subscription. You're not ticking anyone.</li>
+        <li>My final attempt to "fix" ads, and i would be surprised if this will last for long. We are running out of options, you have to seriously consider Turbo if you want an ad-free experience. I'm not kidding.</li>
+        <li>The way i see it, the TV user base is a bit different from the average twitch user. You either lucky and your parents got you a tv, or you are an adult who probably can pay for a subscription service.</li>
+        <li>Don't get me wrong, i don't want to tell you how you should spend your money, but this "cat and mouse" game lasted this long, because the cat allowed it. No app or script blocked ads in the past. Twitch simply left loopholes open and we used those.</li>
+    </ul>
+
+    <hr>
+    <h1>v1.3.7.3 (2020.11.04)</h1>
+    <ul>
+        <li>Changed when the remote settings are loaded. I also load them when you get back to the Main screen. </li>
+    </ul>
+
+    <hr>
+    <h1>v1.3.7.2 (2020.10.28)</h1>
+    <ul>
+        <li>Fixed the ad issue. This won't work, if you are blocking github host with firewall or Pi-hole.</li>
+    </ul>
+
+    <hr>
+    <h1>v1.3.7.1 (2020.10.01)</h1>
+    <ul>
+        <li>Fixed the ad issue</li>
+        <li>New beta soon</li>
+    </ul>
+
+    <hr>
+    <h1>v1.3.7 (2020.05.24)</h1>
+
+    <h3>Switching between channels</h3>
+    <ul>
+        <li>Using the DPAD LEFT or RIGHT button (and PROG/Channel UP/Down if you have those on your remote) while watching a stream will switch between channels</li>
+        <li>You can switch between streams that are in the same Category. If you opened A streamer from your Followed row, you will switch between your Followed streamers. But if you open the <b>same</b> streamer from exp.: Minecraft, you will switch between other Minecraft streamers.</li>
+        <li>Works with every category, except with Featured streams, because most of those streams are randomized.</li>
+        <li>One thing to note, that i don't maintain an internal list for every given category like i do, while you browse a row in the Peekview or on the Main screen. Everything is up-to-date. Which means, while you are switching between channels, you can run into the same channel multiple times as they lose viewers (exp. after getting hosted by someone).</li>
+    </ul>
+
+    <h3>Chat</h3>
+    <ul>
+        <li>Show GIF emotes, this can be turned off in the Settings</li>
+        <li>Moderated messages will be removed, this can be turned off in the Settings</li>
+        <li>Support for modified twitch emotes</li>
+    </ul>
+    
+    <h3>General</h3>
+    <ul>
+        <li>Themes: 2 new themes are added, Dark grey and Night mode ("AMOLED")</li>
+        <li>Accent colors: for ONLY these two themes, you can choose a accent color</li>
+        <li>User profile added to the Settings row</li>
+    </ul>
+
+    <h3>Settings</h3>
+    <ul>
+        <li>General: Accent colors</li>
+        <li>Chat: Show GIF emotes (ON by default)</li>
+        <li>Chat: Hide deleted messages (ON by default)</li>
+        <li>General: Stream Preview -> Compatibility mode: If you see a black frame when entering and leaving a card while the Preview is on, this option eliminates that glitch. You're trading video resolution for smooth animation. App restart required! Since overall this provides a better experience it's ON by default.</li>
+    </ul>
+    
+    <h3>Channel profile</h3>
+    <ul>
+        <li>If the channel hosts someone, you can open the target stream</li>
+        <li>The normal "offline" button takes you to "offline chat"</li>
+    </ul>
+
+    <h3>Fix</h3>
+    <ul>
+        <li>VOD: change video quality won't restart the VOD</li>
+        <li>Stream: after hosting, the hosted channel's uptime wasn't correct</li>
+        <li>Stream: BottomBar: due to API changes, channel follow status was incorrect. Even if you followed the channel, it showed that you didn't. </li>
+    </ul>
+
+    <hr>
+
+    <h1>v1.3.6 (2020.04.28)</h1>
+
+    <h3>Home screen channels</h3>
+    <ul>
+        <li>3 channels are supported, Followed, Featured, Top streams (this is active by default).</li>
+        <li>I only update these channels when you actually activate them, so the first time don't freak out if they are empty. You can either wait for the next update or close the app for a "forced update". </li>
+        <li>Added a new setting to General. It's ON by default. Opening a stream from the home screen and pressing Back button will bring you into the app. Turning it off, the Back will land you on the home screen.</li>
+    </ul>
+
+    <h3>VOD history</h3>
+    <ul>
+        <li>VOD settings: *NEW* Remove watched VODs from the VOD history</li>
+        <li>VOD settings: *NEW* Clear VOD history</li>
+        <li>VOD settings: *NEW* Auto hide VOD history row if the last accessed VOD in it is older then X days</li>
+        <li>Long pressing a VOD history card will removes it from the VOD history</li>
+    </ul>
+
+    <h3>Tutorial</h3>
+    <ul>
+        <li>Added a tutorial for the first time users.</li>
+    </ul>
+
+    <h3>Settings</h3>
+    <ul>
+        <li>All VOD related settings has a separate menu.</li>
+        <li>Miscellaneous: *NEW* Show tutorial again</li>
+        <li>General: Back button behavior for Channels</li>
+    </ul>
+
+
+    <h3>Stream</h3>
+    <ul>
+        <li>Bottom bar: 'Fast forward' and 'Follow channel' buttons are swapped.</li>
+        <li>Bottom bar: *NEW* mute/unmute Peekview Previews</li>
+    </ul>
+    
+    <h3>Channel profile</h3>
+    <ul>
+        <li>Added the Channel's current title. Some streamers use the title as announcement for they next stream. </li>
+    </ul>
+
+    <h3>Chat</h3>
+    <ul>
+        <li>"Ban support": for you were a naugthy boy or girl, i've added support for banned chat. If you are banned on a channel, you can no longer see the chat. In that case the app will announce this in the chat and reconnects like you are "not logged in". So you can see the chat, but can't write. <br> Be careful with the M <img src="https://cdn.frankerfacez.com/emoticon/456877/4" alt="" height="30" width="30"> DS!</li>
+    </ul>
+
+    <br>
+    <hr>
+    <h1>v1.3.5 (2020.04.14)</h1>
+    <h3>Alternative login</h3>
+    <ul>
+        <li>I forgot to mention that when you read the QR code, in Chrome request the Desktop Site, because by default it will redirect you to the mobile site, and you can't login.</li>
+        <li>I added this information to the instructions</li>
+    </ul>
+
+    <h3>Peekview</h3>
+    <ul>
+        <li>Changed the card layout, it's two rows now with the channel badge icon. It looks similar to the main screen cards.</li>
+    </ul>
+
+    <br>
+    <hr>    
+    <h1>v1.3.4.1 (2020.04.05)</h1>
+    <h3>Alternative login</h3>
+    <ul>
+        <li>Added a new login method, which should work in every case. If you couldn't login in with the original way you should try this one.</li>
+        <li>In the future i will add a similar but less cumbersome login method, which will be the default</li>
+        <li>If for whatever reason the twitch mobile app opens right after you opened the link, try to get the link with a separate QR code reader app and manually paste it into Chrome.</li>
+    </ul>
+
+    <h3>Fix:</h3>
+    <ul>
+        <li>Language row: recently Language row contained all the streams instead of just the selected language</li>
+        <li>Stream: fixed the Chat resize and Multiview interraction</li>
+        <li>Stream: Peekview is in front of the Multiview</li>
+        <li>VOD: fixed a Chat visibility and VOD seek interraction</li>
+        <li>VOD: player control buttons visibility improved, theme colored</li>
+        <li>Various other fixes</li>
+    </ul>
+
+    <hr>
+    <h1>v1.3.4 (2020.02.28)</h1>
+
+    <h3>Stream preview</h3>
+    <ul>
+        <li>With this new version i introduce a pretty cool feature called 'Stream preview'. Selecting any live stream card on the UI will start to playback the stream on that card itself.</li>
+        <li>The feature works both on the Main/Category/Search UI and the Peek view. </li> 
+        <li>Preview video played at 720@60 max.</li>
+        <li>Some bad news. If multiview never worked for you previously, previews will not work either. I can't help you with this, i'm sorry, this is beyond my pay grade. It's a hardware limitation or a compatibility issue with ExoPlayer. My 2019 Shield is able to playback a stream, a multiview and the preview simultaneously without any issue. Meanwhile my X900F Bravia can only playback two streams, it's either the preview or the multiview. I'm aware that some lower end devices can only playback one stream. If you can only use 2 simultaneously streams, turn on 'Compatibility mode'.</li>
+    </ul>
+
+    <h3>VOD History</h3>
+    <ul>
+        <li>Added a new row on the Main screen, this holds your recently accessed VODs</li>
+        <li>This is a new system, VODs will only show up after this patch</li>
+        <li>The feature is separate from Twitch's 'Continue watching' section</li>
+        <li>VOD info is locally cached, this means the streamer can delete they VOD, but the deleted VOD will show up in the row.</li>
+        <li>The feature works with remote shortcut: 'Save stream position for VODs', but it will show incorrect information until you open the final, finished VOD</li>
+    </ul>
+
+    <h3>Settings</h3>
+    <ul>
+        <li>General: 'Show Stream preview' (ON by default)</li> 
+        <li>General: 'Preview audio for Main/Category/Search', also there is a dedicated button for the same setting in the Main can Category view</li>
+        <li>Stream -> Peekview: 'Show Stream preview' (ON by default)</li>
+        <li>Stream -> Peekview: 'Play audio for the preview' (OFF by default) The main view's audio is reduced to 25% while the preview is playing</li>
+        <li>Stream -> Peekview: 'Compatibility mode' (OFF by default)</li>
+        <li>Added a couple of new icons for various settings.</li>
+    </ul>
+
+    <h3>Peekview:</h3>
+    <ul>
+        <li>If 'Stream preview' is ON, the selected card is bigger (from 117% to 150%) so you can see the preview better.</li>
+        <li>The selected card stays in the middle while scrolling</li>
+        <li>If you experience any issue with the Previews, i recommend you to turn this feature off.</li>
+    </ul>
+
+    <h3>Search</h3>
+    <ul>
+        <li>Previews added to Stream cards</li>
+    </ul>
+
+    <h3>General</h3>
+    <ul>
+        <li>Main UI's cards are redesigned.</li>
+    </ul>
+
+    <h3>Channel profile</h3>
+    <ul>
+        <li>Added a 'Live status' button, this has the default focus, which means you won't accidentally unfollow someone</li>
+        <li>It shows the currently opened channel's live status (live/offline). You can open the stream directly, if it's live.</li>
+        <li>Tweaked the colors, button's text/selection should be nice in most cases</li>
+    </ul>
+
+    <h3>Stream:</h3>
+    <ul>
+        <li>The stream loads noticeably faster (this includes multiview as well)</li>
+        <li>If the Video quality is set to Auto (that's the default), the video's FPS will be shown next to the resolution.</li>
+    </ul>
+
+    <h3>VOD:</h3>
+    <ul>
+        <li>RIGHT and LEFT buttons will seek forward/backwards +/- 10 seconds (VLC style). </li>
+    </ul>
+
+    <h3>Remote shortcut</h3>
+    <ul>
+        <li><b>NEW:</b> Change chat background color. In the future i will add this to the UI, bundled with the ability to change chat width.</li>
+        <li>Off topic on chat background color: If you don't have an OLED tv, i highly recommend you to use the Grey chat background in side-by-side mode (Settings-> Chat-> Chat background color in full screen). You can test this out, but in my experience using the black chat background reduces the color dynamics of the video. Mainly killing the dark/shadowy areas.</li>
+    </ul>
+    
+    <h3>Fix:</h3>
+    <ul>
+        <li>VOD: you can move up and down between the seek bar and the media control buttons. Previously it was a 'one way street'.</li>
+        <li>In the previous patch i mentioned that both reruns and live streams appeared 'live' in the followed section. Since then Twitch fixed they API, so everything should show up correctly.</li>
+        <li>Half fix for 'Follow Categories'. Twitch removed the API that i used to follow/unfollow categories. Found a newer one, but... you can only follow categories, but can't unfollow. Better then nothing, right? ¯\_(ツ)_/¯ </li>
+        <li>VOD Chat: Filter user / word didn't worked (Thanks SalmonMax!)</li>
+        <li>Channel profile: didn't load the VODs in a rare situation</li>
+        <li>Past broadcast row won't show duplicates</li>
+        <li>Chat message parsing issue</li>
+        <li>Chat didn't worked if you watched a streamer who's name had "asian characters" in it.</li>
+    </ul>
+    
+    <h3>Known fact:</h3>
+    <ul>
+        <li>Only the VOD history has the new VOD card with progressbar and that's fine</li>
+    </ul>
+
+    P.S.: If you have trouble with login, make sure your 'Android System WebView' is up to date.
+
+    <hr>
+    <h1>v1.3.3.1 (2020.02.22)</h1>
+    <h3>Fix:</h3>
+    <ul>
+        <li>Login issue</li>
+        <li>Peekview wasn't showing</li>
+        <li>If the default Stream Video Quality was set the 'Source' the playback didn't worked, and Video Quality constained a lot of "nonsense". </li>
+    </ul>
+
+
+
+    <hr>
+    <h1>v1.3.3 (2020.01.23)</h1>
+
+    <h3>Chat:</h3>
+    <ul>
+        <li>Support for /me command. This is the command that turns your message equal to your user name color.</li>
+    </ul>
+
+    <h3>Fix:</h3>
+    <ul>
+        <li>VOD chat: improved message update rate</li>
+        <li>Peekview: card selection misbehaved when you reached the end of the row</li>
+        <li>Followed streams are ordered by viewer count in a descending order. The out of order issue was because Twitch changed the api, for no good reason.</li>
+        <li>Stream: Speed up BottomBar animation to 125ms (from 250ms)</li>
+    </ul>
+
+   <h3>Known issues:</h3>
+    <ul>
+        <li>Can't distinguish 'live' streams from 'reruns' anymore in the Followed section, this is due to the previously mentioned API change. So 'reruns' appears as 'live' streams.</li>
+    </ul>
+    <hr>
+
+    <h1>v1.3.2 (2020.01.01)</h1>
+
+    
+    <h3><img src="https://cdn.betterttv.net/emote/566ca1a365dbbdab32ec055b/1x" alt="" height="28" width="84">  VOD Chat  <img src="https://cdn.betterttv.net/emote/566ca1a365dbbdab32ec055b/1x" alt="" height="28" width="84"></h3>
+    <ul>
+        <li>Everything that you can do in Live stream view is possible in the VOD view, including Chat / Multiview modifications, Peekview, ect. But keep in mind that this view is mainly for VODs, so even tho you can open streams from the Peekview, don't be surprised that you won't see the live chat. In the future i will unify the VOD and Live stream experience.   </li>
+        <li>In the VOD view can open the PeekView by LONG PRESSING the DPAD_UP</li>
+        <li>Previously you were able to control the VOD player with Play/FF/RW buttons on your remote. This has been removed, since these buttons are reserved for the Remote Shortcuts, and there is no remote shortcut for this playback functionality. You have to use the UI video controls.</li>
+    </ul>
+
+    <h3>Chat:</h3>
+    <ul>
+        <li>The message that @mentions you will be highlighted.</li>
+    </ul>
+    
+
+    <h3>Remote Shortcut</h3>
+    <ul>
+        <li>*NEW*: open Stream in an External Player. So you can open the stream in a pop-up player for example: Best Video Popup Player. You need to sideload it, but don't even try with without an airmouse or Shield's Remote App. The advantage of this over the framework supported PIP is that these apps are resizable and movable. None of these are possible with the Android TV framework's PIP. You need to enable a special permission to make this work.
+            <b>Shield:</b> Settings -> Apps -> Special app access -> Display over other apps
+        </li>
+        <li>*NEW*: save the currently watched LIVE stream's position as a VOD Resume point, so you can continue watching the VOD from this, saved position.</li>
+        <li>*NEW*: pause chat. Keep in mind that messages between paused and the resumed state will be lost.</li>
+    </ul>
+
+
+    <h3>General:</h3>
+    <ul>
+        <li>Search: Channel results are ordered by they follower count in descending order</li>
+    </ul>
+
+    <h3>Fix:</h3>
+    <ul>
+        <li>Updated BTTV emote api, which caused messages not showing / missing emotes.</li>
+        <li>Settings didn't closed on a single BACK action</li>
+        <li>Chat: 'Video + side by side' and 'Show chat' settings should work as expected. Which means that using 'Show Chat button' should put the view into side-by-side mode and vice versa.</li> 
+    </ul>
+
+
+    <hr>
+    <h1>v1.3.1 (2019.12.22)</h1>
+
+    <h3>Settings:</h3>
+    <ul>
+        <li>Stream: *NEW* Remote shortcuts: you can customize the Play, Fast Forward and Previous remote buttons</li>
+        <li>Stream: Show the online viewer and streamer count (ON by default). It's the same thing just like on the Main screen</li>
+    </ul>
+
+    <h3>Stream:</h3>
+    <ul>
+        <li>Changed the Control Buttons colors, it follows your currently active theme color</li>
+    </ul>
+    <h3>Fix:</h3>
+    <ul>
+        <li>Long press refresh inside Categories works again (thx LAM09)</li>
+        <li>Followed streams and categories were missing from Peekview when you resumed the app from the background in a certain case (thx kurtdh) </li>
+    </ul>
+    <hr>
+
+
+    <h1>v1.3.0 (2019.12.17)</h1>
+    <h3>PeekView 2.0</h3>
+    <ul>
+        <li>It has multiple rows now. Everything that you can access on the Main screen you can access in PV, except Channel profiles, Past Broadcasts and the Settings row</li>
+        <li>The rows visibility obeys your settings in General -> 'Show/hide rows on Main screen' and 'Stream language row'. So if you hid something on the Main screen, that row won't show up in PV.</li>
+        <li>By default the topmost row shows the same category that you are already watching. So if your currently viewed streamer plays Apex, this row will show every Apex streamer. </li>
+        <li>If a row is empty (exp. non of your followed steamer are streaming currently), the row indicator temporarily turns red and the row is skipped.</li>
+    </ul>
+
+    <h3>Stream:</h3>
+    <ul>
+        <li>Video quality: the menu got revamped. Changing quality should be much easier now.</li>
+        <li>Chat size and position buttons are merged into one. Remote shortcut: Rewind/Prev</li>
+        <li>Multiview size and position button added. Remote shortcut: Forward/Next</li>
+        <li>Both of these edit modes can be closed by the BACK, DPAD_CENTER buttons, or toggle it with the remote shortcut</li>
+        <li>New icon for LIVE and RERUN on the Peekview card</li>
+        <li>I've changed the Play/Pause shortcut: short press -> Video+Chat side-by-side mode, long press -> Chat show/hide</li>
+        <li>Tooltips on Control buttons, you can turn this off in the Settings -> Stream</li>
+    </ul>
+
+    <h3>Chat:</h3>
+    <ul>
+        <li>Added Partner, Prime, VIP and Broadcaster icons. You can hide the Prime icon in Settings -> Chat.</li>
+    </ul>
+
+
+    <h3>Settings:</h3>
+    <ul>
+        <li>Chat: font size (this also scales emotes and chat window width)</li>
+        <li>Chat: new window sizes from 50,100% to 25,33,50,66,75,100%</li>
+        <li>Chat: new window positions</li>
+        <li>Stream: Multiview position</li>
+        <li>Stream: Multiview size</li>
+        <li>Stream: Video + chat side by side scale mode: Fit to screen or Center crop</li>
+        <li>Stream: *NEW* Clock settings. You see the current time and date during a stream, by turn on the control buttons. You can also turn on 3 customizable "World Clock". </li>
+        <li>Stream: Show tooltips on control buttons (ON by default)</li>
+        <li>"Tree icon" removed, and replaced with an audio swap button. If you have a Multiview open you can swap between the two video's audio. Either with this button or long pressing your DPAD Down button.</li>
+    </ul>
+
+    <h3>General:</h3>
+    <ul>
+        <li>Main screen: remote shortcuts: Play/Pause button: Refresh, Rewind button: open Settings</li>
+        <li>Changing a theme will automatically restarts the app. The app should restart in a couple of seconds with your selected theme.</li>
+        <li>Exoplayer updated to 2.10.8</li>
+        <li>Added Google Firebase Crashlytics, Analytics, Performance. These are for more detailed crash reports, app usage and performance numbers. With these information i can improve the app reliability and performance in the future.</li>
+        <li>Project updated to AndroidX</li>
+        <li>Lowered a couple of unnecessarily long UI animations</li>
+        <li>Added a reminder to the Main screen when a new app version is released</li>
+    </ul>
+
+    <h3>Fix:</h3>
+    <ul>
+        <li>Watching a stream then going back to the OS home screen, and then launching the app again with it's icon, should resume the stream, instead of landing on app's Main screen.</li>
+        <li>Fixed a crash which occurred in the Settings</li>
+        <li>Show the correct uptime in hours and minutes if the stream is up for more then 24h (thanks LAM09)</li>
+        <li>Empty rows are removed on the Main screen, so if no followed stream is live, the row is hidden</li>
+        <li>'Video + chat side by side by default' and 'Auto show chat on playback' works as expected. Keep in mind that side-by-side mode has 3 states: Normal, Fit to screen, Center crop. If 'Auto show chat on playback' is OFF, side-by-side's default state will be in Normal mode. So if you press 'Show Chat' in this state, nothing will happen. You have to enter side-by-side mode first (fit to scren / center crop), then 'Show chat' will behave as expected.</li>
+        <li>Channel profile: Past broadcast row has the correct profile color</li>
+        <li>NVIDIA Shield's menu or Sony Bravia's Action Menu won't pause the stream anymore.</li>
+    </ul>
+    
+    <h3>Known issues:</h3>
+    <ul>
+        <li>Twitch changed they APIs and you are unable to follow/unfollow categories. There is a possible way to circumvent this, so i might be able to fix it in the future</li>
+    </ul>
+
+    <center><h4> Merry Christmas and a Happy New Year!</h4></center>
+    <hr>
+
+    <h1>v1.2.5 (2019.11.14)</h1>
+    <p>If you are using any other 3rd party Twitch apps you might noticed that, all the sudden they have a lot of issues. We don't really know the actual reason behind this. Maybe Twitch is changing the APIs or the servers are having performance issues. Some APIs are working correctly then a day later we can't access them anymore, few hours later it's fine again. ¯\_(ツ)_/¯</p>
+
+    <p>Whatever is going on at Twitch, i'm hoping that it will be solved soon, and that "solution" won't affect us in any negative way. Twitch is using it's own APIs, meanwhile we - the plebs - are using APIs for 3rd party developers. This is why the official Twitch products are working correctly while our apps are failing.</p>
+
+    <h3>VOD:</h3>
+    <ul>
+        <li>Fast forward / rewind button steps: using the bottom video search bar you can skip through the VOD in 20 steps (5% per step). This is the default. But using the FF or Rewind buttons, from now on, you can move much slower in 200 steps (0,5% per step). In the future i will provide a proper -/+ 30sec or 1 minute buttons for more precision. So use the search bar for quick movement, and then use the buttons for fine steps.</li>
+    </ul>
+
+    <h3>Chat:</h3>
+    <ul>
+        <li>Show/hide with Play, Play/Pause buttons</li>
+        <li>Change size with Rewind, Media Previous buttons</li>
+        <li>Change position with Forward, Media Next buttons</li>
+    </ul>
+
+    <h3>Fix:</h3>
+    <ul>
+        <li>Chat: Previously rectangular emotes were incorrectly scaled, this is fixed. </li>
+        <li>VOD: It's working again, but you can't access Sub-only VODs. That's the only way to fix it currently.</li>
+        <li>Followed Games row loads again, for a while...</li>
+    </ul>
+
+
+    <hr>
+
+    <h1>v1.2.4 (2019.08.04)</h1>
+    <h3>Fix:</h3>
+    <ul>
+        <li>Multiview: swapping audio should work now</li>
+        <li>MultiView: removed a "black out" animation during view swap, on a slower device you might see some graphical artifact during the swap.</li>
+        <li>Fixed Notifications on Pie</li>
+    </ul>
+
+    <h3>MultiView:</h3>
+    <ul>
+        <li>DPad_DOWN short press: swap between the views</li>
+        <li>DPad_DOWN long press: swap the <b>audio</b> between the views</li>
+    </ul>
+    <hr>
+
+    <h1>v1.2.3 (2019.07.31)</h1>
+    <h3>Fix:</h3>
+    <ul>
+        <li>Video playback works with Pie now. Previously when you opened a stream, the stream was "offline".</li>
+        <li>Fixed a lot of memory leaks. "Stats for Nerds" is the only thing that leaks memory, i'm waiting for the library's maintainer to fix it.</li>
+    </ul>
+
+    <h3>General:</h3>
+    <ul>
+        <li>Google Assistant: you can open the app with voice command, like 'open/start Sound TV'</li>
+        <li>Stream should start in 1080p immediately, instead of 720p and switching up to 1080p right after it</li>
+    </ul>
+
+    <h3>Stream:</h3>
+    <ul>
+        <li>Video size button <td><img src="video_size.png" alt="" height="40" width="40"></td> has 3 states now: Normal, Shrink the view and keep the aspect ratio and Crop Zoom. This will cut off the sides of the video, but keeps the video height full screen.</li> 
+    </ul>
+
+    <h3>Known issues:</h3>
+    <ul>
+        <li>In the Channel profiles, video cards has the default theme color, instead of using the profile's color</li>
+        <li>Chat stops working for no reason. This affects the Shield and FireTV users, which is odd, because it works fine on Bravia or on the MiBox. I'm working on this.</li>
+    </ul>
+
+    This patch was in the works for a while now, and this quick Pie release for the Shield got me pants down, so i had to release. But this patch also has some sneak peek for the future. I don't do any "serious" development right now, i will start doing that ~mid-late September, but i included something in this build.
+
+    <h3>Early preview:</h3>
+    <h4>Multi view:</h4>
+    <ul>
+        <li>Opening the Peekview and long pressing on a card, the MultiView will open, with the selected stream.</li>
+        <li>With Dpad Down, you can swap between the two opened streams.</li>
+        <li>Bob Ross mode <td><img src="bob_ross.png" alt="" height="40" width="40"> is repurposed. With this you can swap the audio between the two stream. I will remove the Bob Ross mode in the future, because it's pointless now.</li>
+        <li>When Multiview is active, opening anything in the Peekview will open it in the Multiview</li>
+        <li>You can close the Multiview by long pressing on a card again, or pressing the Back button.</li>
+        <li>Right now the Multiview is in Auto quality, and you can't change it.</li>
+        <li>There is no Chat for the Multiview, but in the future there will be.</li>
+        <li>There will be an audio only mode, so Multiview will be audio only, and you can watch something on the main, and listen to someone else.</li>
+        <li>You might experience issues with this, because it's in early development. If your device is dropping a lot of frames (both streams are slow), this might due to it being underpowered. So i only expect this feature to work with 2017+ Bravias, Shield and with the Mibox. It didn't even worked with the FireTV.</li>
+    </ul>
+
+    <hr>
+
+    <h1>v1.2.2 (2019.04.14)</h1>
+    <h3>Stream:</h3>
+    <ul>
+        <li>Finally i managed to fix the main reason why the app never performed as good as the original app in terms of data loading / buffering. This also means that the previous update's buffering settings are unnecessary. Although i won't remove the ability to change the these settings, if you need them for some reason. But meanwhile i resetted your settings if you did setup something custom. </li>
+        <li>This fix should solve your (micro)buffering issues if you had any.</li>
+    </ul>
+
+    <h3>Settings</h3>
+    <ul>
+        <li>Miscellaneous: Turn on stats on stream start</li>
+    </ul>
+    <br>
+    <hr>
+
+    <h1>v1.2.1 (2019.04.08)</h1>
+    <h3>Chat:</h3>
+    <ul>
+        <li>You can see the chat even if you're not logged in, but you can't send messages</li>
+    </ul>
+
+    <h3>Stream:</h3>
+    <ul>
+        <li>Settings: 'Buffering settings' You can change the buffering settings if you have problem with playback. If that's the case, increase 'BUFFER_FOR_PLAYBACK_MS' and 'BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS'. </li>
+    </ul>
+
+    <h3>Fix:</h3>
+    <ul>
+        <li>Chat: missing subicons</li>
+        <li>Game artworks: since some games change they artwork seasonally (exp.: Fortnite, Overwatch), the app didn't updated these artworks immediately, sometimes it took a week or more. From now on, the app redownloads them once every day.</li>
+        <li>Vod playback: Auto quality should be more reliable, instead of constantly switching resolutions.</li>
+    </ul>
+    
+    <h3>On ads:</h3>
+    <ul>
+        <li>If you are in the US, you might noticed the ads pre-stream or mid stream. This is because Twitch is testing it's SureStream tech, which embeds ads INTO the video stream. From my brief research, i could do something about it, but i won't. The main reason is quite simple, i would brake Twitch TOS. Which i'm already doing, by getting the direct HLS stream, instead of using they Javascript player (which would be a ton of fun for dual core Bravia users <img src="https://cdn.frankerfacez.com/emoticon/278909/1">). So i would draw the line here.</li> 
+        <li> If you want to avoid ads, i would suggest: </li>
+        <ul>
+            <li>Twitch Nitro ($8.99 / month): Ad-Free Viewing (with limited exceptions)</li>
+            <li>Use a VPN service. You don't even have to target EU servers, maybe a server in the next state will be sufficient. I wont name the VPN provider, but from my testing i only got ads on they 'US East' server, meanwhile DC, NY, Florida, LA, etc were all "clean". Also with VPN apps, you can use per-app settings. So you don't have to force all your traffic through the VPN, you can set it only for my app.   </li>
+        </ul>
+     </ul>
+    <br>
+    <hr>
+
+    <h1>v1.2 (2019.02.25)</h1>
+    <h3>General:</h3>
+    <ul>
+        <li>Fixed a bug that "silently" crashed the app. You should feel a significant smoothness in scrolling on a row or between rows, exp.: on the Main screen</li>
+        <li>Moved most of the API loadings to Ion, this speeds up loading/reload times</li>
+        <li>ExoPlayer (2.9.5)</li>
+        <li>Setting: Auto refresh (explained in the Settings, ON by default and 20min)</li>
+        <li>Setting: UI Themes (red, blue, purple, green, pink, orange, yellow, grey)</li>
+    </ul>
+    <h3>Chat:</h3>
+    <ul>
+        <li>Improved Chat startup time</li>
+        <li>Significantly improved Emote loading times. This puts the app on par with the desktop experience. It's able to keep up even with xQc's "quality chat".</li>
+        <li>Setting: Show/hide Gifted subs messages in the chat (ON by default)</li>
+        <li>Improved readability of sub and gifted sub messages</li>
+        <li>FFZ channel enabled emotes are activated</li>
+        <li>Setting: Open soft keyboard when the send Chat message window is opened from the UI (ON by default). If you open the chat window with the keyboard shortcut (J or F) this will not affect you, even when the setting is ON.</li>
+        <li>Setting: Filter out popular bots and they command from chat</li>
+        <li>Setting: Filter 'chat bots' by name (OFF by default)</li>
+        <li>Setting: Join Chat (ON by default)</li>
+        <li>Setting: Chat delay (no delay by default)</li>
+        <li>Updated the ASCII dick filter with new characters (yes, there is such thing)</li>
+    </ul>
+
+    <h3>Notification: (NEW)</h3>
+    <ul>
+        <li>You get a notification when your followed streamer went live. This works even when the app is in the background.</li>
+        <li>The check runs every minute.</li>
+    </ul>
+
+    <h3>Stream:</h3>
+    <ul>
+        <h4>PeekRow: (NEW)</h4>
+            <li>With the DPAD_UP button on your remote, you can open a row of cards on the bottom of the screen while watching a stream. The row contains the Main screen's "Followed" row, so you can switch between your Followed online streams without going back to the Main screen.</li>
+            <li>Few settings added under Stream -> PeekRow</li>
+
+
+        <h4>General:</h4>
+        <li>Hosting is now supported, so if your current streamer starts to host someone else, the app automatically redirects to the hosted streamer.</li>
+        <li>Better playback error feedback, this is true for VOD as well.</li>
+        <li>Stat for nerds button: if you turned on the feature, you can open it now from the UI.</li>
+        <li>Settings: set default VOD video quality, Auto or Source (Default is Auto)</li>
+    </ul>
+
+    <h3>Fix:</h3>
+    <ul>
+        <li>Followed channels and games limit 25->100</li>
+        <li>Follower count formatting</li>
+        <li>If you are subbed to a channel, but you still can't access the sub-only VODs, a logout+login should fix that. In the near future i will fix this.</li>
+        <li>Fixed an issue that caused lower fps(<30fps) in the Stream Category while scrolling on Oreo</li>
+        <li>Fixed an issue when opening a Channel profile, colors didn't loaded in a certain situation</li>
+        <li>Fixed an issue when you couldn't see chat, because you had special characters in your name</li>
+        <li>Fixed a unresponsive UI bug on Oreo. Previously, after a while, the Main screen did not reacted to 'Refresh' and when you tried to watch something the Stream/VOD didn't loaded.</li>
+    </ul>
+
+
+    <h3>Etc:</h3>
+    <ul>
+        <li>Removed Card caching setting, because it's not necessary anymore.</li>
+        <li>Notification on the Main screen if you received a new app version. </li>
+    </ul>
+
+    <br>
+
+
+    <br>
+    <hr>
+
+
+
+
+
+
+
+
+
+
+    <h1>v1.1.1 (2018.10.24)</h1>
+    <h3>General:</h3>
+    <ul>
+        <li>Removed an unused library</li>
+    </ul>
+
+    <h3>Stream:</h3>
+    <ul>
+        <li>BottomBar: Save stream's position as a VOD resume point. This used to be only a remote shortcut function, but now you have a direct access to it on the UI.</li>
+    </ul>
+
+    <h3>Settings:</h3>
+    <ul>
+        <li>Chat: Show/hide Subscription messages in the chat</li>
+        <li>Chat: Set Chat background color in fullscreen (video, chat side-by-side or BobRoss mode) </li>
+        <li>Chat: Filter messages by user or word (personally i filter out StreamElements and Nightbot)</li>
+        <li>Stream: Show or Hide control buttons on stream startup.</li>
+    </ul>
+
+    <br>
+    <hr>
+
+    <h1>v1.1 (2018.10.20)</h1>
+    <h3>General:</h3>
+    <ul>
+        <li>Exoplayer 2.9.0</li>
+        <li>targetSdkVersion 28</li>
+        <li>Replaced Picasso with Glide (~faster image loading)</li>
+
+        <li>Changelog implemented</li>
+        <li>Privacy Policy added</li>
+        <li>About: added Bottom bar icon descriptions</li>
+    </ul>
+
+    <h3>Major features:</h3>
+    <ul>
+        <li>VOD playback with Resume. Resume position is visible on the VOD Card.</li>
+        <li>User/Channel profiles: You can access Highlights, Past broadcasts and Uploads in the Channel Profile.</li>
+        <li>Follow and Favorite channel in the Channel profile </li>
+        <li>'Past broadcasts' and 'Followed Channels' are accessible on the Main screen.</li>
+        <li>Search (Stream, Channel, Game). To have Voice Search, you have to grant RECORD_AUDIO permission.</li>
+    </ul>
+    <h3>UI:</h3>
+    <ul>
+        <li>Streamer uptime on Cards and on the Stream bottom bar.</li>
+        <li>Visual tweak in Stream category (blurred + dimmed background)</li>
+        <li>Auto refresh on app switch (Main screen and Game category)</li>
+        <li>Long press to Refresh on any Card, except Followed Channels and Settings</li>
+        <li>Long press on Followed Channels to favorite them. By favoriting a channel, makes it appear in front of the list, for easy access.</li>
+        <li>Thumbnails should show a much more recent image on Stream cards. If you turned Off Thumbnail caching (Settings->Miscellaneous) previously, you can turn it back ON.</li>
+    </ul>
+
+    <h3>Stream:</h3>
+    <ul>
+        <li>Improved stream startup time</li>
+        <li>Chat: send chat message. You can open the message window by the the icon, 'J' or 'F' keys. To close it: BACK, ESC or ENTER in an empty message window.</li>
+        <li>Channel profile icon added</li>
+        <li>3 seconds delay on chat</li>
+    </ul>
+
+    <h3>Settings:</h3>
+    <ul>
+        <li>General settings: moved few settings into this sub category</li>
+        <li>General settings: Change Video card size (normal by default)</li>
+        <li>General settings: Hide any row on the Main screen</li>
+        <li>Stream settings: Video + Chat side by side (off by default)</li>
+    </ul>
+
+    <br>
+    <hr>
+</body>
+
+</html>

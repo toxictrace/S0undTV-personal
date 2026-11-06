@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@color/black_opacity_90"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <TextView
+        android:textColor="@color/white"
+        android:gravity="center_vertical"
+        android:id="@+id/TV_SearchText"
+        android:background="@color/black_opacity_chatwindow"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_marginTop="5dp"
+        android:layout_marginBottom="5dp"
+        android:text="@string/pa_title_search_field"
+        android:layout_weight="1"
+        android:textCursorDrawable="@null"
+        android:paddingStart="5dp"
+        android:paddingEnd="5dp"
+        android:layout_marginStart="5dp"/>
+    <EditText
+        android:textColor="@color/white"
+        android:id="@+id/ET_SendMessage"
+        android:background="@color/black_opacity_chatwindow"
+        android:padding="5dp"
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="5dp"
+        android:text=""
+        android:ems="10"
+        android:layout_weight="1"
+        android:inputType="text"
+        android:textCursorDrawable="@null"/>
+</LinearLayout>

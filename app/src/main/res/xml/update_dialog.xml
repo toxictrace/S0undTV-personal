@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" android:key="pref_key_update_dialog">
+    <Preference
+        android:selectable="false"
+        android:key="pref_key_update_version"/>
+    <Preference
+        android:title="@string/pref_title_update_changelog"
+        android:key="pref_key_changelog"/>
+    <Preference
+        android:title="@string/pref_title_install_update"
+        android:key="pref_key_install_update"/>
+    <Preference
+        android:title="@string/pref_title_cancel_update"
+        android:key="pref_key_cancel_update"/>
+    <Preference
+        android:selectable="false"
+        android:summary="@string/pref_summary_auto_update_tip"/>
+</PreferenceScreen>

@@ -2,29 +2,32 @@
 
 ## Выполнено
 
-- Извлечены AndroidManifest, Android-ресурсы, assets и нативные библиотеки.
-- Подготовлен декомпилированный Java source set.
-- Проверены объявленные в манифесте компоненты.
-- Подготовлены кандидат Gradle-конфигурации и GitHub Actions workflow.
+- Извлечены AndroidManifest, 1767 файлов `res`, 22 assets и 12 native `.so` для ABI `armeabi-v7a`, `arm64-v8a`, `x86`, `x86_64`.
+- В проект включено 6417 Java-файлов основного прохода JADX.
+- Отдельно восстановлены ключевые app-классы и недостающие компоненты манифеста.
+- Проверены все 34 app-компонента, объявленные в AndroidManifest: соответствующие Java-файлы присутствуют.
+- Добавлены три отсутствовавших обфусцированных класса, выявленных через импорт-анализ.
+- Добавлены Gradle-конфигурация-кандидат и GitHub Actions workflow.
 
-## Текущий статус
+## Текущий объём
 
-- В candidate source set: 6433 Java-файла.
-- Java-пакетов: 620.
-- Android resource files: 1767.
-- Assets: 22.
-- Native libraries: 12.
-- Компоненты приложения из манифеста: 34/34 имеют соответствующий файл.
+- 6433 Java-файла в candidate source set.
+- 620 Java-пакетов.
+- 1767 Android resource files.
+- 22 assets.
+- 12 native libraries.
+- 34/34 app-компонента манифеста имеют соответствующий исходный файл.
 
 ## Блокеры
 
-- Не подтверждены compile-time зависимости Joda Convert, Conscrypt, Bouncy Castle JSSE, Kotlin runtime/annotations и coroutine debug.
-- 16 файлов содержат JADX ERROR.
-- 52 файла содержат заглушки Method not decompiled.
-- 578 файлов содержат JADX WARN.
-- Сборка пока не подтверждена.
+- Не подтверждены точные compileOnly зависимости для Joda Convert, Conscrypt, Bouncy Castle JSSE, Kotlin annotations/runtime и coroutine debug.
+- 16 файлов содержат `JADX ERROR`.
+- 52 файла содержат заглушки `Method not decompiled`.
+- 578 файлов содержат `JADX WARN`.
+- Полный JADX проход завершался с ошибками отдельных декомпиляторных проходов; для некоторых app-классов выполнено точечное восстановление.
+- Сборка не запускалась: в рабочей среде отсутствуют Android SDK и установленный Gradle.
 
-## Кандидат toolchain
+## Toolchain candidate
 
 - AGP 9.1.1
 - Gradle 9.3.1
@@ -33,12 +36,11 @@
 - minSdk 23
 - targetSdk 37
 
+Совместимость AGP 9.1.1 с API 37 и требование Gradle 9.3.1/JDK 17 подтверждены официальной таблицей Android Developers: https://developer.android.com/build/releases/agp-9-1-0-release-notes
+
 ## Следующий этап
 
-1. Загрузить исходный bundle в репозиторий.
-2. Проверить содержимое и структуру проекта после распаковки.
-3. Запустить `:app:assembleDebug` через GitHub Actions.
-4. Разбирать реальные ошибки компиляции, не угадывая версии зависимостей.
-5. Получить воспроизводимый baseline APK до начала оптимизации.
-
-Важно: декомпиляция восстанавливает Java-представление, а не оригинальные Kotlin-исходники, комментарии и исходную структуру Gradle.
+1. Добавить только подтверждённые compileOnly зависимости либо исключить только действительно optional source files.
+2. Запустить `:app:assembleDebug` в GitHub Actions.
+3. Разбирать ошибки компиляции партиями, не меняя поведение приложения.
+4. После успешной сборки установить APK на Android TV и сравнить основные сценарии с beta_147.

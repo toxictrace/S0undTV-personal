@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/PeekCardView"
+    android:layout_width="167.5dp"
+    android:layout_height="129dp"
+    android:elevation="8dp"
+    app:cardCornerRadius="2dp"
+    app:cardElevation="8dp"
+    app:cardPreventCornerOverlap="false">
+    <RelativeLayout
+        android:id="@+id/background"
+        android:background="@color/theme_darkgrey_dark"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <ImageView
+            android:id="@+id/stream_navigation_preview_preview"
+            android:layout_width="match_parent"
+            android:layout_height="94dp"/>
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/peek_card_bottomLayout"
+            android:layout_width="match_parent"
+            android:layout_height="35dp"
+            android:layout_alignParentBottom="true">
+            <ImageView
+                android:id="@+id/stream_navigation_preview_badge_image"
+                android:layout_width="31dp"
+                android:layout_height="31dp"
+                android:layout_marginTop="2dp"
+                android:layout_marginBottom="2dp"
+                android:layout_marginStart="2dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"/>
+            <TextView
+                android:textSize="16sp"
+                android:textColor="@color/white"
+                android:gravity="center"
+                android:id="@+id/stream_navigation_preview_title"
+                android:layout_width="wrap_content"
+                android:layout_height="31dp"
+                android:singleLine="true"
+                app:layout_constraintBottom_toBottomOf="@+id/peek_card_bottomLayout"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/stream_navigation_preview_badge_image"
+                app:layout_constraintTop_toTopOf="parent"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </RelativeLayout>
+</androidx.cardview.widget.CardView>
