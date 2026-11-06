@@ -360,298 +360,153 @@ public final class C6696i extends AbstractC6294f {
     /* JADX WARN: Type inference failed for: r8v30 */
     /* JADX WARN: Type inference failed for: r8v9 */
     /* JADX INFO: renamed from: l */
-    private static AbstractC6697j m32209l(int i8, C0118I c0118i, boolean z8, int i9, a aVar) throws Throwable {
-        int iM163X;
-        ?? r8;
-        boolean z9;
-        boolean z10;
-        boolean z11;
-        boolean z12;
-        ?? r9;
-        Throwable th;
-        ?? r10;
-        int i10;
-        ?? r11;
-        ?? r12;
-        ?? r13;
-        ?? r14;
-        Object objM32205h;
-        int i11 = i8;
-        C0118I c0118i2 = c0118i;
-        int iM159T = c0118i2.m159T();
-        int iM159T2 = c0118i2.m159T();
-        int iM159T3 = c0118i2.m159T();
-        boolean z13 = false;
-        int iM159T4 = i11 >= 3 ? c0118i2.m159T() : 0;
-        if (i11 == 4) {
-            iM163X = c0118i2.m163X();
-            if (!z8) {
-                iM163X = (((iM163X >> 24) & 255) << 21) | (iM163X & 255) | (((iM163X >> 8) & 255) << 7) | (((iM163X >> 16) & 255) << 14);
+    private static AbstractC6697j m32209l(
+            int majorVersion,
+            C0118I data,
+            boolean unsignedIntFrameSizeHack,
+            int frameHeaderSize,
+            a framePredicate) throws Throwable {
+        int frameId0 = data.m159T();
+        int frameId1 = data.m159T();
+        int frameId2 = data.m159T();
+        int frameId3 = majorVersion >= 3 ? data.m159T() : 0;
+
+        int frameSize;
+        if (majorVersion == 4) {
+            frameSize = data.m163X();
+            if (!unsignedIntFrameSizeHack) {
+                frameSize = (frameSize & 255)
+                        | (((frameSize >> 8) & 255) << 7)
+                        | (((frameSize >> 16) & 255) << 14)
+                        | (((frameSize >> 24) & 255) << 21);
             }
+        } else if (majorVersion == 3) {
+            frameSize = data.m163X();
         } else {
-            iM163X = i11 == 3 ? c0118i2.m163X() : c0118i2.m162W();
+            frameSize = data.m162W();
         }
-        int iM32199C = iM163X;
-        int iM168b0 = i11 >= 3 ? c0118i2.m168b0() : 0;
-        if (iM159T == 0 && iM159T2 == 0 && iM159T3 == 0 && iM159T4 == 0 && iM32199C == 0 && iM168b0 == 0) {
-            c0118i2.m179i0(c0118i2.m182l());
+
+        int flags = majorVersion >= 3 ? data.m168b0() : 0;
+        if (frameId0 == 0 && frameId1 == 0 && frameId2 == 0
+                && frameId3 == 0 && frameSize == 0 && flags == 0) {
+            data.m179i0(data.m182l());
             return null;
         }
-        int iM177h = c0118i2.m177h() + iM32199C;
-        if (iM177h > c0118i2.m182l()) {
+
+        int nextFramePosition = data.m177h() + frameSize;
+        if (nextFramePosition > data.m182l()) {
             AbstractC0172u.m613h("Id3Decoder", "Frame size exceeds remaining tag data");
-            c0118i2.m179i0(c0118i2.m182l());
+            data.m179i0(data.m182l());
             return null;
         }
-        if (aVar != null) {
-            boolean zMo32196a = aVar.mo32196a(i11, iM159T, iM159T2, iM159T3, iM159T4);
-            r8 = iM159T;
-            iM32199C = iM159T2;
-            if (!zMo32196a) {
-                i11 = i11;
-                c0118i2.m179i0(iM177h);
-                return null;
-            }
-        } else {
-            iM32199C = iM159T2;
-            r8 = iM159T;
+
+        if (framePredicate != null && !framePredicate.mo32196a(
+                majorVersion, frameId0, frameId1, frameId2, frameId3)) {
+            data.m179i0(nextFramePosition);
+            return null;
         }
-        i11 = i11;
-        if (i11 == 3) {
-            z9 = (iM168b0 & 128) != 0;
-            z11 = (iM168b0 & 64) != 0;
-            z10 = (iM168b0 & 32) != 0;
-            z12 = false;
-            z13 = z9;
-        } else if (i11 == 4) {
-            boolean z14 = (iM168b0 & 64) != 0;
-            boolean z15 = (iM168b0 & 8) != 0;
-            boolean z16 = (iM168b0 & 4) != 0;
-            z12 = (iM168b0 & 2) != 0;
-            z13 = (iM168b0 & 1) != 0;
-            z10 = z14;
-            z9 = z13;
-            z13 = z15;
-            z11 = z16;
-        } else {
-            z9 = false;
-            z10 = false;
-            z11 = false;
-            z12 = false;
+
+        boolean isCompressed = false;
+        boolean isEncrypted = false;
+        boolean isUnsynchronized = false;
+        boolean hasDataLength = false;
+        boolean hasGroupIdentifier = false;
+        if (majorVersion == 3) {
+            isCompressed = (flags & 128) != 0;
+            isEncrypted = (flags & 64) != 0;
+            hasGroupIdentifier = (flags & 32) != 0;
+            hasDataLength = isCompressed;
+        } else if (majorVersion == 4) {
+            hasGroupIdentifier = (flags & 64) != 0;
+            isCompressed = (flags & 8) != 0;
+            isEncrypted = (flags & 4) != 0;
+            isUnsynchronized = (flags & 2) != 0;
+            hasDataLength = (flags & 1) != 0;
         }
-        if (z13 || z11) {
+
+        if (isCompressed || isEncrypted) {
             AbstractC0172u.m613h("Id3Decoder", "Skipping unsupported compressed or encrypted frame");
-            c0118i2.m179i0(iM177h);
+            data.m179i0(nextFramePosition);
             return null;
         }
-        if (z10) {
-            iM32199C--;
-            c0118i2.m180j0(1);
+
+        if (hasGroupIdentifier) {
+            frameSize--;
+            data.m180j0(1);
         }
-        if (z9) {
-            iM32199C -= 4;
-            c0118i2.m180j0(4);
+        if (hasDataLength) {
+            frameSize -= 4;
+            data.m180j0(4);
         }
-        if (z12) {
-            iM32199C = m32199C(c0118i2, iM32199C);
+        if (isUnsynchronized) {
+            frameSize = m32199C(data, frameSize);
         }
+
         try {
-            try {
-                if (r8 == 84 && iM32199C == 88 && iM159T3 == 88 && (i11 == 2 || iM159T4 == 88)) {
-                    objM32205h = m32217t(c0118i2, iM32199C);
-                } else if (r8 == 84) {
-                    objM32205h = m32215r(c0118i2, iM32199C, m32222y(i11, r8, iM32199C, iM159T3, iM159T4));
-                } else if (r8 == 87 && iM32199C == 88 && iM159T3 == 88 && (i11 == 2 || iM159T4 == 88)) {
-                    objM32205h = m32219v(c0118i2, iM32199C);
-                } else if (r8 == 87) {
-                    objM32205h = m32218u(c0118i2, iM32199C, m32222y(i11, r8, iM32199C, iM159T3, iM159T4));
-                } else {
-                    if (r8 != 80 || iM32199C != 82 || iM159T3 != 73 || iM159T4 != 86) {
-                        if (r8 == 71 && iM32199C == 69 && iM159T3 == 79 && (iM159T4 == 66 || i11 == 2)) {
-                            objM32205h = m32210m(c0118i2, iM32199C);
-                        } else {
-                            th = null;
-                            try {
-                                if (i11 != 2 ? r8 == 65 && iM32199C == 80 && iM159T3 == 73 && iM159T4 == 67 : r8 == 80 && iM32199C == 73 && iM159T3 == 67) {
-                                    objM32205h = m32204g(c0118i2, iM32199C, i11);
-                                } else {
-                                    if (r8 != 67 || iM32199C != 79 || iM159T3 != 77 || (iM159T4 != 77 && i11 != 2)) {
-                                        if (r8 == 67 && iM32199C == 72 && iM159T3 == 65 && iM159T4 == 80) {
-                                            r8 = r8;
-                                            iM32199C = iM32199C;
-                                            iM159T4 = iM159T4;
-                                            iM32199C = iM32199C;
-                                            i10 = iM159T3;
-                                            try {
-                                                objM32205h = m32206i(c0118i2, iM32199C, i11, z8, i9, aVar);
-                                                i11 = i8;
-                                                r8 = c0118i;
-                                            } catch (Exception e9) {
-                                                e = e9;
-                                                i11 = i8;
-                                                r12 = c0118i;
-                                                r11 = r8;
-                                                r12.m179i0(iM177h);
-                                                r13 = th;
-                                                r14 = r11;
-                                            } catch (OutOfMemoryError e10) {
-                                                e = e10;
-                                                i11 = i8;
-                                                r12 = c0118i;
-                                                r11 = r8;
-                                                r12.m179i0(iM177h);
-                                                r13 = th;
-                                                r14 = r11;
-                                            } catch (Throwable th2) {
-                                                th = th2;
-                                                r10 = c0118i;
-                                                r10.m179i0(iM177h);
-                                                throw th;
-                                            }
-                                        } else {
-                                            r8 = r8;
-                                            iM32199C = iM32199C;
-                                            iM159T4 = iM159T4;
-                                            iM32199C = iM32199C;
-                                            i10 = iM159T3;
-                                            try {
-                                                if (r8 == 67 && iM32199C == 84 && i10 == 79 && iM159T4 == 67) {
-                                                    i11 = i8;
-                                                    C0118I c0118i3 = c0118i;
-                                                    objM32205h = m32207j(c0118i3, iM32199C, i11, z8, i9, aVar);
-                                                    r8 = c0118i3;
-                                                } else {
-                                                    i11 = i8;
-                                                    C0118I c0118i4 = c0118i;
-                                                    if (r8 == 77 && iM32199C == 76 && i10 == 76 && iM159T4 == 84) {
-                                                        objM32205h = m32212o(c0118i4, iM32199C);
-                                                        r8 = c0118i4;
-                                                    } else {
-                                                        objM32205h = m32205h(c0118i4, iM32199C, m32222y(i11, r8, iM32199C, i10, iM159T4));
-                                                        r8 = c0118i4;
-                                                    }
-                                                }
-                                            } catch (Exception e11) {
-                                                e = e11;
-                                                r12 = r8;
-                                                r11 = r8;
-                                                r12.m179i0(iM177h);
-                                                r13 = th;
-                                                r14 = r11;
-                                            } catch (OutOfMemoryError e12) {
-                                                e = e12;
-                                                r12 = r8;
-                                                r11 = r8;
-                                                r12.m179i0(iM177h);
-                                                r13 = th;
-                                                r14 = r11;
-                                            } catch (Throwable th3) {
-                                                th = th3;
-                                                r10 = r8;
-                                                r10.m179i0(iM177h);
-                                                throw th;
-                                            }
-                                        }
-                                        if (r13 == 0) {
-                                            AbstractC0172u.m614i("Id3Decoder", "Failed to decode frame: id=" + m32222y(i11, r14, iM32199C, i10, iM159T4) + ", frameSize=" + iM32199C, e);
-                                        }
-                                        return r13;
-                                    }
-                                    objM32205h = m32208k(c0118i2, iM32199C);
-                                }
-                                r8 = c0118i2;
-                                iM32199C = iM32199C;
-                                r8 = r8;
-                                i10 = iM159T3;
-                            } catch (Exception e13) {
-                                e = e13;
-                                r9 = r8;
-                                iM32199C = iM32199C;
-                                i10 = iM159T3;
-                                r12 = c0118i2;
-                                r11 = r9;
-                                r12.m179i0(iM177h);
-                                r13 = th;
-                                r14 = r11;
-                                if (r13 == 0) {
-                                    AbstractC0172u.m614i("Id3Decoder", "Failed to decode frame: id=" + m32222y(i11, r14, iM32199C, i10, iM159T4) + ", frameSize=" + iM32199C, e);
-                                }
-                                return r13;
-                            } catch (OutOfMemoryError e14) {
-                                e = e14;
-                                r9 = r8;
-                                iM32199C = iM32199C;
-                                i10 = iM159T3;
-                                r12 = c0118i2;
-                                r11 = r9;
-                                r12.m179i0(iM177h);
-                                r13 = th;
-                                r14 = r11;
-                                if (r13 == 0) {
-                                    AbstractC0172u.m614i("Id3Decoder", "Failed to decode frame: id=" + m32222y(i11, r14, iM32199C, i10, iM159T4) + ", frameSize=" + iM32199C, e);
-                                }
-                                return r13;
-                            }
-                        }
-                        r8.m179i0(iM177h);
-                        r13 = objM32205h;
-                        e = th;
-                        r14 = r8;
-                        if (r13 == 0) {
-                            AbstractC0172u.m614i("Id3Decoder", "Failed to decode frame: id=" + m32222y(i11, r14, iM32199C, i10, iM159T4) + ", frameSize=" + iM32199C, e);
-                        }
-                        return r13;
-                    }
-                    objM32205h = m32213p(c0118i2, iM32199C);
-                }
-                r8 = c0118i2;
-                iM32199C = iM32199C;
-                th = null;
-                r8 = r8;
-                i10 = iM159T3;
-                r8.m179i0(iM177h);
-                r13 = objM32205h;
-                e = th;
-                r14 = r8;
-            } catch (Throwable th4) {
-                th = th4;
-                r10 = c0118i2;
+            AbstractC6697j frame;
+            if (frameId0 == 'T' && frameId1 == 'X' && frameId2 == 'X'
+                    && (majorVersion == 2 || frameId3 == 'X')) {
+                frame = m32217t(data, frameSize);
+            } else if (frameId0 == 'T') {
+                frame = m32215r(data, frameSize,
+                        m32222y(majorVersion, frameId0, frameId1, frameId2, frameId3));
+            } else if (frameId0 == 'W' && frameId1 == 'X' && frameId2 == 'X'
+                    && (majorVersion == 2 || frameId3 == 'X')) {
+                frame = m32219v(data, frameSize);
+            } else if (frameId0 == 'W') {
+                frame = m32218u(data, frameSize,
+                        m32222y(majorVersion, frameId0, frameId1, frameId2, frameId3));
+            } else if (frameId0 == 'P' && frameId1 == 'R'
+                    && frameId2 == 'I' && frameId3 == 'V') {
+                frame = m32213p(data, frameSize);
+            } else if (frameId0 == 'G' && frameId1 == 'E' && frameId2 == 'O'
+                    && (frameId3 == 'B' || majorVersion == 2)) {
+                frame = m32210m(data, frameSize);
+            } else if (majorVersion == 2
+                    ? frameId0 == 'P' && frameId1 == 'I' && frameId2 == 'C'
+                    : frameId0 == 'A' && frameId1 == 'P' && frameId2 == 'I' && frameId3 == 'C') {
+                frame = m32204g(data, frameSize, majorVersion);
+            } else if (frameId0 == 'C' && frameId1 == 'O' && frameId2 == 'M'
+                    && (frameId3 == 'M' || majorVersion == 2)) {
+                frame = m32208k(data, frameSize);
+            } else if (frameId0 == 'C' && frameId1 == 'H'
+                    && frameId2 == 'A' && frameId3 == 'P') {
+                frame = m32206i(data, frameSize, majorVersion,
+                        unsignedIntFrameSizeHack, frameHeaderSize, framePredicate);
+            } else if (frameId0 == 'C' && frameId1 == 'T'
+                    && frameId2 == 'O' && frameId3 == 'C') {
+                frame = m32207j(data, frameSize, majorVersion,
+                        unsignedIntFrameSizeHack, frameHeaderSize, framePredicate);
+            } else if (frameId0 == 'M' && frameId1 == 'L'
+                    && frameId2 == 'L' && frameId3 == 'T') {
+                frame = m32212o(data, frameSize);
+            } else {
+                frame = m32205h(data, frameSize,
+                        m32222y(majorVersion, frameId0, frameId1, frameId2, frameId3));
             }
-        } catch (Exception e15) {
-            e = e15;
-            r9 = r8;
-            iM32199C = iM32199C;
-            th = null;
-            i10 = iM159T3;
-            r12 = c0118i2;
-            r11 = r9;
-            r12.m179i0(iM177h);
-            r13 = th;
-            r14 = r11;
-            if (r13 == 0) {
-                AbstractC0172u.m614i("Id3Decoder", "Failed to decode frame: id=" + m32222y(i11, r14, iM32199C, i10, iM159T4) + ", frameSize=" + iM32199C, e);
+
+            if (frame == null) {
+                AbstractC0172u.m614i("Id3Decoder",
+                        "Failed to decode frame: id="
+                                + m32222y(majorVersion, frameId0, frameId1, frameId2, frameId3)
+                                + ", frameSize=" + frameSize, null);
             }
-            return r13;
-        } catch (OutOfMemoryError e16) {
-            e = e16;
-            r9 = r8;
-            iM32199C = iM32199C;
-            th = null;
-            i10 = iM159T3;
-            r12 = c0118i2;
-            r11 = r9;
-            r12.m179i0(iM177h);
-            r13 = th;
-            r14 = r11;
-            if (r13 == 0) {
-                AbstractC0172u.m614i("Id3Decoder", "Failed to decode frame: id=" + m32222y(i11, r14, iM32199C, i10, iM159T4) + ", frameSize=" + iM32199C, e);
-            }
-            return r13;
+            return frame;
+        } catch (Exception e) {
+            AbstractC0172u.m614i("Id3Decoder",
+                    "Failed to decode frame: id="
+                            + m32222y(majorVersion, frameId0, frameId1, frameId2, frameId3)
+                            + ", frameSize=" + frameSize, e);
+            return null;
+        } catch (OutOfMemoryError e) {
+            AbstractC0172u.m614i("Id3Decoder",
+                    "Failed to decode frame: id="
+                            + m32222y(majorVersion, frameId0, frameId1, frameId2, frameId3)
+                            + ", frameSize=" + frameSize, e);
+            return null;
+        } finally {
+            data.m179i0(nextFramePosition);
         }
-        if (r13 == 0) {
-            AbstractC0172u.m614i("Id3Decoder", "Failed to decode frame: id=" + m32222y(i11, r14, iM32199C, i10, iM159T4) + ", frameSize=" + iM32199C, e);
-        }
-        return r13;
     }
 
     /* JADX INFO: renamed from: m */
