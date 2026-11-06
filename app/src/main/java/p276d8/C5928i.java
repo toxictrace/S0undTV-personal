@@ -38,8 +38,9 @@ public final class C5928i implements InterfaceC5917c0 {
     /* JADX INFO: renamed from: a */
     private final void m29810a(boolean z8) throws IOException {
         C5920e buffer = this.f26447n.mo29628d();
+        C5911Z segment;
         while (true) {
-            C5911Z segment = buffer.m29741e1(1);
+            segment = buffer.m29741e1(1);
             int deflated;
             try {
                 Deflater deflater = this.f26448o;
