@@ -167,7 +167,7 @@ public final class C2920p implements InterfaceC2899K {
         }
         Object obj = bVar.f12227r;
         Object objE = AbstractC2870b.m13422e();
-        ?? r8 = bVar.f12229t;
+        int r8 = bVar.f12229t;
         try {
             try {
                 try {
@@ -269,7 +269,7 @@ public final class C2920p implements InterfaceC2899K {
                 }
                 file = new File(c2920p.f12211a.getAbsolutePath() + ".tmp");
             } catch (Throwable th6) {
-                r8.mo11335m(null);
+                this.f12216f.mo11335m(null);
                 throw th6;
             }
         } catch (IOException e10) {
@@ -308,114 +308,92 @@ public final class C2920p implements InterfaceC2899K {
     /* JADX WARN: Type inference failed for: r8v9 */
     @Override // p216Y.InterfaceC2899K
     /* JADX INFO: renamed from: b */
-    public Object mo13501b(InterfaceC6128q interfaceC6128q, InterfaceC2717e interfaceC2717e) throws Throwable {
-        ?? aVar;
-        Throwable th;
-        InterfaceC2907c interfaceC2907c;
-        ?? r8;
-        ?? r9;
+    public Object mo13501b(
+            InterfaceC6128q interfaceC6128q, InterfaceC2717e interfaceC2717e) throws Throwable {
+        a continuation;
         if (interfaceC2717e instanceof a) {
-            a aVar2 = (a) interfaceC2717e;
-            int i8 = aVar2.f12222s;
-            if ((i8 & Integer.MIN_VALUE) != 0) {
-                aVar2.f12222s = i8 - Integer.MIN_VALUE;
-                aVar = aVar2;
+            a current = (a) interfaceC2717e;
+            int label = current.f12222s;
+            if ((label & Integer.MIN_VALUE) != 0) {
+                current.f12222s = label - Integer.MIN_VALUE;
+                continuation = current;
             } else {
-                aVar = new a(interfaceC2717e);
+                continuation = new a(interfaceC2717e);
             }
         } else {
-            aVar = new a(interfaceC2717e);
+            continuation = new a(interfaceC2717e);
         }
-        Object obj = aVar.f12220q;
-        Object objE = AbstractC2870b.m13422e();
-        int i9 = aVar.f12222s;
-        try {
-            if (i9 != 0) {
-                if (i9 != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                }
-                interfaceC6128q = aVar.f12219p;
-                interfaceC2907c = (InterfaceC2907c) aVar.f12218o;
-                aVar = (C2920p) aVar.f12217n;
-                try {
-                    AbstractC2284p.m10703b(obj);
-                    r9 = aVar;
-                    r8 = interfaceC6128q;
-                    try {
-                        interfaceC2907c.close();
-                        th = null;
-                    } catch (Throwable th2) {
-                        th = th2;
-                    }
-                    if (th == null) {
-                        throw th;
-                    }
-                    if (r8 != 0) {
-                        InterfaceC8012a.a.m37567b(r9.f12216f, null, 1, null);
-                    }
-                    return obj;
-                } catch (Throwable th3) {
-                    th = th3;
-                    try {
-                        interfaceC2907c.close();
-                    } catch (Throwable th4) {
-                        AbstractC2269a.m10681a(th, th4);
-                    }
-                    throw th;
-                }
-            }
-            AbstractC2284p.m10703b(obj);
+
+        Object result = continuation.f12220q;
+        Object suspended = AbstractC2870b.m13422e();
+        int label = continuation.f12222s;
+        if (label == 0) {
+            AbstractC2284p.m10703b(result);
             m13590f();
-            boolean zM37566a = InterfaceC8012a.a.m37566a(this.f12216f, null, 1, null);
+            boolean lockAcquired =
+                    InterfaceC8012a.a.m37566a(this.f12216f, null, 1, null);
+            C2918n reader = new C2918n(this.f12211a, this.f12212b);
+            continuation.f12217n = this;
+            continuation.f12218o = reader;
+            continuation.f12219p = Boolean.valueOf(lockAcquired);
+            continuation.f12222s = 1;
+
+            Object readResult;
             try {
-                C2918n c2918n = new C2918n(this.f12211a, this.f12212b);
+                readResult = interfaceC6128q.mo2553e(
+                        reader, AbstractC6551b.m32017a(lockAcquired), continuation);
+            } catch (Throwable failure) {
                 try {
-                    Boolean boolM32017a = AbstractC6551b.m32017a(zM37566a);
-                    aVar.f12217n = this;
-                    aVar.f12218o = c2918n;
-                    aVar.f12219p = zM37566a;
-                    aVar.f12222s = 1;
-                    Object objMo2553e = interfaceC6128q.mo2553e(c2918n, boolM32017a, aVar);
-                    if (objMo2553e == objE) {
-                        return objE;
-                    }
-                    obj = objMo2553e;
-                    r8 = zM37566a;
-                    r9 = this;
-                    interfaceC2907c = c2918n;
-                    interfaceC2907c.close();
-                    th = null;
-                    if (th == null) {
-                        throw th;
-                    }
-                    if (r8 != 0) {
-                        InterfaceC8012a.a.m37567b(r9.f12216f, null, 1, null);
-                    }
-                    return obj;
-                } catch (Throwable th5) {
-                    th = th5;
-                    interfaceC6128q = zM37566a;
-                    aVar = this;
-                    interfaceC2907c = c2918n;
-                    interfaceC2907c.close();
-                    throw th;
+                    reader.close();
+                } catch (Throwable closeFailure) {
+                    AbstractC2269a.m10681a(failure, closeFailure);
                 }
-            } catch (Throwable th6) {
-                th = th6;
-                interfaceC6128q = zM37566a;
-                aVar = this;
-                if (interfaceC6128q != 0) {
-                    InterfaceC8012a.a.m37567b(aVar.f12216f, null, 1, null);
+                if (lockAcquired) {
+                    InterfaceC8012a.a.m37567b(this.f12216f, null, 1, null);
                 }
-                throw th;
+                throw failure;
             }
-        } catch (Throwable th7) {
-            th = th7;
-            if (interfaceC6128q != 0) {
-                InterfaceC8012a.a.m37567b(aVar.f12216f, null, 1, null);
+            if (readResult == suspended) {
+                return suspended;
             }
-            throw th;
+            try {
+                reader.close();
+            } finally {
+                if (lockAcquired) {
+                    InterfaceC8012a.a.m37567b(this.f12216f, null, 1, null);
+                }
+            }
+            return readResult;
         }
+
+        if (label == 1) {
+            C2920p owner = (C2920p) continuation.f12217n;
+            InterfaceC2907c reader = (InterfaceC2907c) continuation.f12218o;
+            boolean lockAcquired = ((Boolean) continuation.f12219p).booleanValue();
+            try {
+                AbstractC2284p.m10703b(result);
+            } catch (Throwable failure) {
+                try {
+                    reader.close();
+                } catch (Throwable closeFailure) {
+                    AbstractC2269a.m10681a(failure, closeFailure);
+                }
+                if (lockAcquired) {
+                    InterfaceC8012a.a.m37567b(owner.f12216f, null, 1, null);
+                }
+                throw failure;
+            }
+            try {
+                reader.close();
+            } finally {
+                if (lockAcquired) {
+                    InterfaceC8012a.a.m37567b(owner.f12216f, null, 1, null);
+                }
+            }
+            return result;
+        }
+
+        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
     }
 
     @Override // p216Y.InterfaceC2907c

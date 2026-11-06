@@ -1421,68 +1421,56 @@ public final class C2915k implements InterfaceC2913i {
         /* JADX WARN: Type inference failed for: r4v0 */
         @Override // kotlin.coroutines.jvm.internal.AbstractC6550a
         public final Object invokeSuspend(Object obj) {
-            Throwable th;
-            int iIntValue;
-            ?? r8;
-            ?? r9;
-            AbstractC2897I abstractC2897I;
-            ?? r10;
-            Object objE = AbstractC2870b.m13422e();
-            ?? r11 = this.f12139o;
+            Object suspended = AbstractC2870b.m13422e();
+            int label = this.f12139o;
+            boolean shouldNotify = this.f12140p;
             try {
-                if (r11 == 0) {
+                if (label == 0) {
                     AbstractC2284p.m10703b(obj);
-                    boolean z8 = this.f12140p;
-                    C2915k c2915k = C2915k.this;
-                    this.f12140p = z8;
+                    this.f12140p = shouldNotify;
                     this.f12139o = 1;
-                    obj = c2915k.m13550y(z8, this);
-                    r11 = z8;
-                    if (obj == objE) {
-                        return objE;
+                    obj = C2915k.this.m13550y(shouldNotify, this);
+                    if (obj == suspended) {
+                        return suspended;
                     }
-                } else {
-                    if (r11 != 1) {
-                        if (r11 != 2) {
-                            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                        }
-                        boolean z9 = this.f12140p;
-                        th = (Throwable) this.f12138n;
-                        AbstractC2284p.m10703b(obj);
-                        r9 = z9;
-                        iIntValue = ((Number) obj).intValue();
-                        r8 = r9;
-                        C2890B c2890b = new C2890B(th, iIntValue);
-                        r10 = r8;
-                        abstractC2897I = c2890b;
-                        return AbstractC2287s.m10704a(abstractC2897I, AbstractC6551b.m32017a(r10));
-                    }
-                    boolean z10 = this.f12140p;
+                } else if (label == 1) {
+                    shouldNotify = this.f12140p;
                     AbstractC2284p.m10703b(obj);
-                    r11 = z10;
+                } else if (label == 2) {
+                    shouldNotify = this.f12140p;
+                    Throwable previousFailure = (Throwable) this.f12138n;
+                    AbstractC2284p.m10703b(obj);
+                    int version = ((Number) obj).intValue();
+                    AbstractC2897I recovered = new C2890B(previousFailure, version);
+                    return AbstractC2287s.m10704a(
+                            recovered, AbstractC6551b.m32017a(shouldNotify));
+                } else {
+                    throw new IllegalStateException(
+                            "call to 'resume' before 'invoke' with coroutine");
                 }
-                abstractC2897I = (AbstractC2897I) obj;
-                r10 = r11;
-            } catch (Throwable th2) {
-                if (r11 != 0) {
-                    InterfaceC2924t interfaceC2924tM13544r = C2915k.this.m13544r();
-                    this.f12138n = th2;
-                    this.f12140p = r11;
+
+                AbstractC2897I state = (AbstractC2897I) obj;
+                return AbstractC2287s.m10704a(
+                        state, AbstractC6551b.m32017a(shouldNotify));
+            } catch (Throwable failure) {
+                if (shouldNotify) {
+                    InterfaceC2924t coordinator = C2915k.this.m13544r();
+                    this.f12138n = failure;
+                    this.f12140p = true;
                     this.f12139o = 2;
-                    Object objMo13492a = interfaceC2924tM13544r.mo13492a(this);
-                    if (objMo13492a != objE) {
-                        r9 = r11;
-                        th = th2;
-                        obj = objMo13492a;
+                    Object recoveredVersion = coordinator.mo13492a(this);
+                    if (recoveredVersion == suspended) {
+                        return suspended;
                     }
-                    return objE;
+                    int version = ((Number) recoveredVersion).intValue();
+                    AbstractC2897I recovered = new C2890B(failure, version);
+                    return AbstractC2287s.m10704a(
+                            recovered, AbstractC6551b.m32017a(true));
                 }
-                ?? r12 = r11;
-                th = th2;
-                iIntValue = this.f12142r;
-                r8 = r12 == true ? 1 : 0;
+                AbstractC2897I recovered = new C2890B(failure, this.f12142r);
+                return AbstractC2287s.m10704a(
+                        recovered, AbstractC6551b.m32017a(false));
             }
-            return AbstractC2287s.m10704a(abstractC2897I, AbstractC6551b.m32017a(r10));
         }
     }
 
@@ -2642,7 +2630,7 @@ public final class C2915k implements InterfaceC2913i {
         }
         Object objMo13492a2 = nVar.f12149t;
         Object objE = AbstractC2870b.m13422e();
-        ?? r8 = nVar.f12151v;
+        int r8 = nVar.f12151v;
         try {
             switch (r8) {
                 case 0:
