@@ -40,13 +40,13 @@ public interface InterfaceC7714y {
     public static final Float f33100I = Float.valueOf(14.0f);
 
     /* JADX INFO: renamed from: J */
-    public static final Float f33101J = f33118h = f33101J;
+    public static final Float f33101J = Float.valueOf(15.0f);
 
     /* JADX INFO: renamed from: K */
-    public static final Float f33102K = f33119i = f33102K;
+    public static final Float f33102K = Float.valueOf(16.0f);
 
     /* JADX INFO: renamed from: L */
-    public static final Float f33103L = f33120j = f33103L;
+    public static final Float f33103L = Float.valueOf(17.0f);
 
     /* JADX INFO: renamed from: M */
     public static final Float f33104M = Float.valueOf(18.0f);
@@ -91,13 +91,13 @@ public interface InterfaceC7714y {
     public static final PointF f33117g = new PointF();
 
     /* JADX INFO: renamed from: h */
-    public static final Float f33118h;
+    public static final Float f33118h = f33101J;
 
     /* JADX INFO: renamed from: i */
-    public static final Float f33119i;
+    public static final Float f33119i = f33102K;
 
     /* JADX INFO: renamed from: j */
-    public static final Float f33120j;
+    public static final Float f33120j = f33103L;
 
     /* JADX INFO: renamed from: k */
     public static final PointF f33121k = new PointF();
