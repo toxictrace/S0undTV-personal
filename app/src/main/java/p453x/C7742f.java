@@ -764,7 +764,7 @@ public class C7742f extends AbstractC7749m {
             } catch (Exception e12) {
                 e = e12;
                 i10 = i13;
-                r18 = z9;
+                r18 = z9 ? 1 : 0;
                 c9 = c10;
                 M35818x1 = r114 != 0;
             }
