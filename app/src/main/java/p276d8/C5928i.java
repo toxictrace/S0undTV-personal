@@ -37,46 +37,35 @@ public final class C5928i implements InterfaceC5917c0 {
     /* JADX WARN: Type inference failed for: r3v2, types: [int] */
     /* JADX INFO: renamed from: a */
     private final void m29810a(boolean z8) throws IOException {
-        C5911Z c5911zM29741e1;
-        ?? r8;
-        int iDeflate;
-        C5920e c5920eMo29628d = this.f26447n.mo29628d();
+        C5920e buffer = this.f26447n.mo29628d();
         while (true) {
-            c5911zM29741e1 = c5920eMo29628d.m29741e1(1);
-            ?? Deflate = "Deflater already closed";
-            if (z8) {
-                try {
-                    Deflater deflater = this.f26448o;
-                    byte[] bArr = c5911zM29741e1.f26394a;
-                    int i8 = c5911zM29741e1.f26396c;
-                    Deflate = deflater.deflate(bArr, i8, 8192 - i8, 2);
-                    r8 = Deflate;
-                } catch (IllegalStateException e9) {
-                    throw new IOException(Deflate, e9);
-                } catch (NullPointerException e10) {
-                    throw new IOException(Deflate, e10);
-                }
-            } else {
-                Deflater deflater2 = this.f26448o;
-                byte[] bArr2 = c5911zM29741e1.f26394a;
-                int i9 = c5911zM29741e1.f26396c;
-                iDeflate = deflater2.deflate(bArr2, i9, 8192 - i9);
+            C5911Z segment = buffer.m29741e1(1);
+            int deflated;
+            try {
+                Deflater deflater = this.f26448o;
+                byte[] data = segment.f26394a;
+                int offset = segment.f26396c;
+                int length = 8192 - offset;
+                deflated = z8
+                        ? deflater.deflate(data, offset, length, Deflater.SYNC_FLUSH)
+                        : deflater.deflate(data, offset, length);
+            } catch (IllegalStateException e) {
+                throw new IOException("Deflater already closed", e);
+            } catch (NullPointerException e) {
+                throw new IOException("Deflater already closed", e);
             }
-            if (r8 > 0) {
-                r8 = iDeflate;
-                c5911zM29741e1.f26396c += r8;
-                c5920eMo29628d.m29729S0(c5920eMo29628d.size() + ((long) r8));
+
+            if (deflated > 0) {
+                segment.f26396c += deflated;
+                buffer.m29729S0(buffer.size() + ((long) deflated));
                 this.f26447n.mo29625T();
-            } else {
-                r8 = iDeflate;
-                if (this.f26448o.needsInput()) {
-                    break;
-                }
+            } else if (this.f26448o.needsInput()) {
+                break;
             }
         }
-        if (c5911zM29741e1.f26395b == c5911zM29741e1.f26396c) {
-            c5920eMo29628d.f26420n = c5911zM29741e1.m29658b();
-            C5913a0.m29668b(c5911zM29741e1);
+        if (segment.f26395b == segment.f26396c) {
+            buffer.f26420n = segment.m29658b();
+            C5913a0.m29668b(segment);
         }
     }
 
