@@ -35,7 +35,7 @@ public abstract class AbstractC2407x {
     /* JADX INFO: renamed from: b */
     public static C7860S m11305b(AbstractC2405v.a aVar, List[] listArr) {
         boolean z8;
-        ?? r8;
+        List[] r8;
         AbstractC1451w.a aVar2 = new AbstractC1451w.a();
         boolean z9 = false;
         int i8 = 0;
@@ -63,8 +63,8 @@ public abstract class AbstractC2407x {
                     while (i12 < length) {
                         r8 = listArr3;
                         z8 = z12;
-                        ?? r9 = r8[i12];
-                        for (?? r10 = z8; r10 < r9.size(); r10++) {
+                        List r9 = r8[i12];
+                        for (int r10 = z8 ? 1 : 0; r10 < r9.size(); r10++) {
                             InterfaceC2406w interfaceC2406w = (InterfaceC2406w) r9.get(r10);
                             if (interfaceC2406w.mo9720a().equals(c7857oM10017b) && interfaceC2406w.mo11146d(i11) != -1) {
                                 z13 = true;

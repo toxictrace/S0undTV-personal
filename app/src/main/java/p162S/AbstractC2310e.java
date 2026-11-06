@@ -126,50 +126,49 @@ public abstract class AbstractC2310e {
     /* JADX WARN: Type inference failed for: r0v6 */
     /* JADX INFO: renamed from: e */
     static boolean m10783e(String str, Bundle bundle, c cVar) throws Throwable {
-        boolean z8;
-        ResultReceiver resultReceiver;
-        boolean zMo10778a;
-        ?? r8 = 0;
-        r8 = 0;
         if (bundle == null) {
             return false;
         }
+        final boolean isLegacy;
         if (TextUtils.equals("androidx.core.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
-            z8 = false;
+            isLegacy = false;
+        } else if (TextUtils.equals("android.support.v13.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
+            isLegacy = true;
         } else {
-            if (!TextUtils.equals("android.support.v13.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
-                return false;
-            }
-            z8 = true;
+            return false;
         }
+
+        ResultReceiver resultReceiver = null;
         try {
-            ResultReceiver resultReceiver2 = (ResultReceiver) bundle.getParcelable(z8 ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER");
-            try {
-                Uri uri = (Uri) bundle.getParcelable(z8 ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_URI" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_URI");
-                ClipDescription clipDescription = (ClipDescription) bundle.getParcelable(z8 ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION");
-                Uri uri2 = (Uri) bundle.getParcelable(z8 ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI");
-                int i8 = bundle.getInt(z8 ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS");
-                Bundle bundle2 = (Bundle) bundle.getParcelable(z8 ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_OPTS" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_OPTS");
-                if (uri != null && clipDescription != null) {
-                    zMo10778a = cVar.mo10778a(new C2311f(uri, clipDescription, uri2), i8, bundle2);
-                }
-                if (resultReceiver2 != 0) {
-                    r8 = zMo10778a;
-                    resultReceiver2.send(r8, null);
-                }
-                r8 = zMo10778a;
-                return r8;
-            } catch (Throwable th) {
-                th = th;
-                resultReceiver = resultReceiver2;
-                if (resultReceiver != null) {
-                    resultReceiver.send(0, null);
-                }
-                throw th;
+            resultReceiver = (ResultReceiver) bundle.getParcelable(isLegacy
+                    ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER"
+                    : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER");
+            Uri uri = (Uri) bundle.getParcelable(isLegacy
+                    ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_URI"
+                    : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_URI");
+            ClipDescription description = (ClipDescription) bundle.getParcelable(isLegacy
+                    ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION"
+                    : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION");
+            Uri linkUri = (Uri) bundle.getParcelable(isLegacy
+                    ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI"
+                    : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI");
+            int flags = bundle.getInt(isLegacy
+                    ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS"
+                    : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS");
+            Bundle opts = (Bundle) bundle.getParcelable(isLegacy
+                    ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_OPTS"
+                    : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_OPTS");
+
+            boolean handled = uri != null && description != null
+                    && cVar.mo10778a(new C2311f(uri, description, linkUri), flags, opts);
+            if (resultReceiver != null) {
+                resultReceiver.send(handled ? 1 : 0, null);
             }
-        } catch (Throwable th2) {
-            th = th2;
-            resultReceiver = null;
+            return handled;
+        } catch (Throwable throwable) {
+            if (resultReceiver != null) {
+                resultReceiver.send(0, null);
+            }
+            throw throwable;
         }
-    }
-}
+    }}

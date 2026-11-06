@@ -223,68 +223,53 @@ public final class C6089d extends AbstractC6104s {
 
     /* JADX INFO: renamed from: i */
     private static int m30647i(String str, Map map) {
+        int codeSet = -1;
         if (map != null) {
-            EnumC1980g enumC1980g = EnumC1980g.FORCE_CODE_SET;
-            if (map.containsKey(enumC1980g)) {
-                String string = map.get(enumC1980g).toString();
-                string.getClass();
-                switch (string) {
+            EnumC1980g forceCodeSet = EnumC1980g.FORCE_CODE_SET;
+            if (map.containsKey(forceCodeSet)) {
+                String value = map.get(forceCodeSet).toString();
+                value.getClass();
+                switch (value) {
                     case "A":
+                        codeSet = 101;
                         break;
                     case "B":
+                        codeSet = 100;
                         break;
                     case "C":
+                        codeSet = 99;
                         break;
                     default:
-                        throw new IllegalArgumentException("Unsupported code set hint: " + string);
+                        throw new IllegalArgumentException("Unsupported code set hint: " + value);
                 }
             }
         }
+
         int length = str.length();
-        for (int i8 = 0; i8 < length; i8++) {
-            char cCharAt = str.charAt(i8);
-            switch (cCharAt) {
-                case 241:
-                case 242:
-                case 243:
-                case 244:
-                    break;
-                default:
-                    if (cCharAt > 127) {
-                        throw new IllegalArgumentException("Bad character in input: ASCII value=" + ((int) cCharAt));
-                    }
-                    break;
+        for (int i = 0; i < length; i++) {
+            char ch = str.charAt(i);
+            if (ch != 241 && ch != 242 && ch != 243 && ch != 244 && ch > 127) {
+                throw new IllegalArgumentException("Bad character in input: ASCII value=" + ((int) ch));
             }
-            /*  JADX ERROR: Method code generation error
-                java.lang.NullPointerException: Switch insn not found in header
-                	at java.base/java.util.Objects.requireNonNull(Objects.java:259)
-                	at jadx.core.codegen.RegionGen.makeSwitch(RegionGen.java:246)
-                	at jadx.core.dex.regions.SwitchRegion.generate(SwitchRegion.java:90)
-                	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-                	at jadx.core.dex.regions.Region.generate(Region.java:35)
-                	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-                	at jadx.core.codegen.RegionGen.makeRegionIndent(RegionGen.java:83)
-                	at jadx.core.codegen.RegionGen.makeLoop(RegionGen.java:195)
-                	at jadx.core.dex.regions.loops.LoopRegion.generate(LoopRegion.java:173)
-                	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-                	at jadx.core.dex.regions.Region.generate(Region.java:35)
-                	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-                	at jadx.core.codegen.MethodGen.addRegionInsns(MethodGen.java:291)
-                	at jadx.core.codegen.MethodGen.addInstructions(MethodGen.java:270)
-                	at jadx.core.codegen.ClassGen.addMethodCode(ClassGen.java:420)
-                	at jadx.core.codegen.ClassGen.addMethod(ClassGen.java:345)
-                	at jadx.core.codegen.ClassGen.lambda$addInnerClsAndMethods$3(ClassGen.java:299)
-                	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
-                	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-                	at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
-                	at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
-                */
-            /*
-                Method dump skipped, instruction units count: 292
-                To view this dump add '--comments-level debug' option
-            */
-            throw new UnsupportedOperationException("Method not decompiled: p294f6.C6089d.m30647i(java.lang.String, java.util.Map):int");
+            if (codeSet == 101) {
+                if (ch > 95 && ch <= 127) {
+                    throw new IllegalArgumentException("Bad character in input for forced code set A: ASCII value=" + ((int) ch));
+                }
+            } else if (codeSet == 100) {
+                if (ch < 32) {
+                    throw new IllegalArgumentException("Bad character in input for forced code set B: ASCII value=" + ((int) ch));
+                }
+            } else if (codeSet == 99) {
+                boolean valid = ch >= '0' && ch <= '9'
+                        || ch > 57 && ch <= 127
+                        || ch == 241;
+                if (!valid || ch == 242 || ch == 243 || ch == 244) {
+                    throw new IllegalArgumentException("Bad character in input for forced code set C: ASCII value=" + ((int) ch));
+                }
+            }
         }
+        return codeSet;
+    }
 
         /* JADX INFO: renamed from: j */
         private static int m30648j(CharSequence charSequence, int i8, int i9) {
