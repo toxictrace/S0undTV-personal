@@ -22,6 +22,19 @@ android {
     sourceSets {
         main {
             java.srcDirs = ['src/main/java']
+            // JADX emitted these as fake source stubs for Android framework types.
+            // The real declarations are supplied by compileSdk 37; compiling the
+            // generated stubs would introduce invalid static initializers and conflicts.
+            java.exclude 'android/view/Choreographer$VsyncCallback.java'
+            java.exclude 'android/p244os/OutcomeReceiver.java'
+            java.exclude 'android/graphics/ImageDecoder$OnPartialImageListener.java'
+            java.exclude 'android/graphics/ImageDecoder$OnHeaderDecodedListener.java'
+            java.exclude 'android/telephony/TelephonyCallback.java'
+            java.exclude 'android/window/OnBackAnimationCallback.java'
+            java.exclude 'android/window/OnBackInvokedCallback.java'
+            java.exclude 'android/media/LoudnessCodecController$OnLoudnessCodecUpdateListener.java'
+            java.exclude 'android/media/MediaDrmThrowable.java'
+            java.exclude 'android/media/Spatializer$OnSpatializerStateChangedListener.java'
             res.srcDirs = ['src/main/res']
             assets.srcDirs = ['src/main/assets']
             jniLibs.srcDirs = ['src/main/jniLibs']
