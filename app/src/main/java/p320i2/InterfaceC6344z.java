@@ -6,10 +6,10 @@ package p320i2;
 public interface InterfaceC6344z {
 
     /* JADX INFO: renamed from: a */
-    public static final b.c f28184a;
+    public static final b.c f28184a = new b.c();
 
     /* JADX INFO: renamed from: b */
-    public static final b.C8135b f28185b;
+    public static final b.C8135b f28185b = new b.C8135b();
 
     /* JADX INFO: renamed from: i2.z$b */
     /* JADX INFO: compiled from: r8-map-id-288452cfc58b8e65a6f3689b191c972162b5af6c7039568f0ae89966c4dd1624 */
@@ -57,8 +57,4 @@ public interface InterfaceC6344z {
         }
     }
 
-    static {
-        f28184a = new b.c();
-        f28185b = new b.C8135b();
-    }
 }
