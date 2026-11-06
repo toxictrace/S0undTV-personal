@@ -464,11 +464,11 @@ class C3399c extends AbstractC3334a {
         int size;
         int i8;
         int iM15072G;
-        ?? r8;
+        boolean r8;
         C3399c c3399c = this;
         C3337d c3337d = c3399c.f13474p;
         View view = null;
-        ?? r9 = 0;
+        int r9 = 0;
         if (c3337d != null) {
             arrayListM14933A = c3337d.m14933A();
             size = arrayListM14933A.size();
@@ -512,9 +512,9 @@ class C3399c extends AbstractC3334a {
         }
         int i16 = 0;
         int i17 = 0;
-        ?? r10 = c3399c;
+        C3399c r10 = c3399c;
         while (i16 < size) {
-            ?? r15 = (C3338e) arrayListM14933A.get(i16);
+            C3338e r15 = (C3338e) arrayListM14933A.get(i16);
             if (r15.m14990n()) {
                 View viewMo14896n = r10.mo14896n(r15, view, viewGroup);
                 if (r10.f14011F) {
@@ -532,7 +532,7 @@ class C3399c extends AbstractC3334a {
                     sparseBooleanArray.put(groupId, true);
                 }
                 r15.m14996t(true);
-                r8 = r9;
+                r8 = false;
             } else if (r15.m14989m()) {
                 int groupId2 = r15.getGroupId();
                 boolean z9 = sparseBooleanArray.get(groupId2);
@@ -575,13 +575,13 @@ class C3399c extends AbstractC3334a {
                     i14--;
                 }
                 r15.m14996t(z10);
-                r8 = 0;
+                r8 = false;
             } else {
                 r8 = r9;
                 r15.m14996t(r8);
             }
             i16++;
-            r9 = r8;
+            r9 = r8 ? 1 : 0;
             size = size;
             view = null;
             r10 = this;

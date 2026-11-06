@@ -176,14 +176,14 @@ class C5875g {
                 }
             } catch (Throwable th2) {
                 th = th2;
-                AbstractC4295j.m22515f(, "Failed to close user metadata file.");
+                AbstractC4295j.m22515f(fileInputStream, "Failed to close user metadata file.");
                 throw th;
             }
         } catch (Exception e11) {
             fileInputStream = null;
             e9 = e11;
         } catch (Throwable th3) {
-            ?? r8 = 0;
+            FileInputStream r8 = null;
             th = th3;
             AbstractC4295j.m22515f(r8, "Failed to close user metadata file.");
             throw th;
@@ -315,8 +315,8 @@ class C5875g {
         BufferedWriter bufferedWriter;
         Exception e9;
         File fileM29474c = m29474c(str);
-        ?? IsEmpty = list.isEmpty();
-        if (IsEmpty != 0) {
+        boolean isEmpty = list.isEmpty();
+        if (isEmpty) {
             m29469n(fileM29474c, "Rollout state is empty for session: " + str);
             return;
         }

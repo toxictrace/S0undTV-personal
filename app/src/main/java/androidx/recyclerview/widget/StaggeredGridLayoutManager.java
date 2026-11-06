@@ -1190,9 +1190,9 @@ public class StaggeredGridLayoutManager extends RecyclerView.AbstractC4092q impl
         int iMo21561e;
         int iMo21569m;
         int iMo21561e2;
-        ?? r8;
+        StaggeredGridLayoutManager r8;
         StaggeredGridLayoutManager staggeredGridLayoutManager = this;
-        ?? r9 = 0;
+        int r9 = 0;
         staggeredGridLayoutManager.f19019B.set(0, staggeredGridLayoutManager.f19034s, true);
         if (staggeredGridLayoutManager.f19040y.f19234i) {
             i8 = c4116i.f19230e == 1 ? Integer.MAX_VALUE : Integer.MIN_VALUE;
@@ -1203,13 +1203,13 @@ public class StaggeredGridLayoutManager extends RecyclerView.AbstractC4092q impl
         staggeredGridLayoutManager.m21313S2(c4116i.f19230e, i9);
         int iMo21565i = staggeredGridLayoutManager.f19018A ? staggeredGridLayoutManager.f19036u.mo21565i() : staggeredGridLayoutManager.f19036u.mo21569m();
         boolean z8 = false;
-        ?? r10 = staggeredGridLayoutManager;
+        StaggeredGridLayoutManager r10 = staggeredGridLayoutManager;
         while (c4116i.m21540a(c4071b) && (r10.f19040y.f19234i || !r10.f19019B.isEmpty())) {
             View viewM21541b = c4116i.m21541b(c4098w);
             C4104c c4104c = (C4104c) viewM21541b.getLayoutParams();
             int iM21229b = c4104c.m21229b();
             int iM21375g = r10.f19022E.m21375g(iM21229b);
-            ?? r11 = iM21375g == -1 ? 1 : r9;
+            int r11 = iM21375g == -1 ? 1 : r9;
             if (r11 != 0) {
                 c4107fM21339x2 = c4104c.f19051f ? r10.f19035t[r9] : r10.m21339x2(c4116i);
                 r10.f19022E.m21379n(iM21229b, c4107fM21339x2);
