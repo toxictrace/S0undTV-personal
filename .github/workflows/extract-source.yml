@@ -1,0 +1,67 @@
+name: Extract reconstructed source
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: extract-source-reconstruction
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout reconstruction branch
+        uses: actions/checkout@v4
+        with:
+          ref: reconstruction
+          fetch-depth: 0
+
+      - name: Validate and extract source bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="S0undTV_beta147_source_bundle(1).zip"
+          ROOT="S0undTV_beta147_project_candidate"
+
+          test -f "$ARCHIVE"
+          unzip -t "$ARCHIVE"
+          mkdir -p .bundle-extract
+          unzip -q "$ARCHIVE" -d .bundle-extract
+
+          if [ ! -d ".bundle-extract/$ROOT" ]; then
+            echo "::error::Expected archive root '$ROOT' was not found."
+            find .bundle-extract -maxdepth 2 -print
+            exit 1
+          fi
+
+          if [ ! -f ".bundle-extract/$ROOT/README.md" ] && [ ! -f ".bundle-extract/$ROOT/settings.gradle" ] && [ ! -f ".bundle-extract/$ROOT/settings.gradle.kts" ]; then
+            echo "::error::Expected project files were not found in archive root."
+            find ".bundle-extract/$ROOT" -maxdepth 2 -type f | head -100
+            exit 1
+          fi
+
+          cp -a ".bundle-extract/$ROOT/." .
+          rm -rf .bundle-extract "$ARCHIVE"
+
+          echo "Extracted file count:"
+          find . -type f -not -path './.git/*' | wc -l
+          echo "Top-level entries:"
+          ls -la
+
+      - name: Commit extracted project
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No extracted changes to commit."
+            exit 0
+          fi
+          git commit -m "Extract reconstructed beta 147 project sources"
+          git push origin HEAD:reconstruction
