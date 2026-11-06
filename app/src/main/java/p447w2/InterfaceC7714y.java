@@ -40,13 +40,13 @@ public interface InterfaceC7714y {
     public static final Float f33100I = Float.valueOf(14.0f);
 
     /* JADX INFO: renamed from: J */
-    public static final Float f33101J = f33118h = Float.valueOf(15.0f);
+    public static final Float f33101J = f33118h = f33101J;
 
     /* JADX INFO: renamed from: K */
-    public static final Float f33102K = f33119i = Float.valueOf(16.0f);
+    public static final Float f33102K = f33119i = f33102K;
 
     /* JADX INFO: renamed from: L */
-    public static final Float f33103L = f33120j = Float.valueOf(17.0f);
+    public static final Float f33103L = f33120j = f33103L;
 
     /* JADX INFO: renamed from: M */
     public static final Float f33104M = Float.valueOf(18.0f);
