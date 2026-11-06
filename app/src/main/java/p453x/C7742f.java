@@ -524,27 +524,27 @@ public class C7742f extends AbstractC7749m {
         int i9;
         boolean z8;
         int i10;
-        ?? r18;
+        int r18;
         char c9;
-        ?? M35818x1;
+        boolean M35818x1;
         int i11;
-        ?? M35814b2;
-        ?? r19;
+        boolean M35814b2;
+        int r19;
         int iMax;
-        ?? r110;
-        ?? r13;
+        int r110;
+        int r13;
         int iMax2;
-        ?? r111;
-        ?? r14;
+        int r111;
+        int r14;
         int i12;
-        ?? r112;
-        ?? r15;
-        ?? r16;
+        int r112;
+        int r15;
+        int r16;
         C7741e.b bVar;
         C7741e.b bVar2;
-        ?? r8;
-        ?? r17;
-        ?? r9;
+        int r8;
+        int r17;
+        int r9;
         C7741e.b bVar3;
         int i13 = 0;
         this.f33403f0 = 0;
@@ -617,9 +617,9 @@ public class C7742f extends AbstractC7749m {
             }
         }
         boolean zM35809V1 = m35809V1(64);
-        ?? r113 = z8;
+        int r113 = z8 ? 1 : 0;
         int i16 = 0;
-        ?? r114 = 1;
+        int r114 = 1;
         while (r114 != 0) {
             int i17 = i16 + 1;
             try {
@@ -638,18 +638,18 @@ public class C7742f extends AbstractC7749m {
                             c10 = c9;
                         } catch (Exception e9) {
                             e = e9;
-                            r18 = z9;
-                            M35818x1 = r114;
+                            r18 = z9 ? 1 : 0;
+                            M35818x1 = r114 != 0;
                             e.printStackTrace();
                             System.out.println("EXCEPTION : " + e);
-                            if (M35818x1 != 0) {
+                            if (M35818x1) {
                                 M35814b2 = m35814b2(this.f33455R0, AbstractC7747k.f33534a);
                             } else {
                                 mo35771r1(this.f33455R0, zM35809V1);
                                 for (i11 = i10; i11 < size; i11++) {
                                     ((C7741e) this.f33548L0.get(i11)).mo35771r1(this.f33455R0, zM35809V1);
                                 }
-                                M35814b2 = i10;
+                                M35814b2 = i10 != 0;
                             }
                             if (z11) {
                                 r19 = M35814b2 == true ? 1 : 0;
@@ -662,8 +662,8 @@ public class C7742f extends AbstractC7749m {
                             if (iMax > m35720W()) {
                                 m35755l1(iMax);
                                 this.f33391Z[i10] = C7741e.b.FIXED;
-                                ?? r115 = r18;
-                                r110 = r115 == true ? 1 : 0;
+                                int r115 = r18;
+                                r110 = r115 != 0 ? 1 : 0;
                                 r13 = r115;
                             }
                             iMax2 = Math.max(this.f33419n0, m35782x());
@@ -673,7 +673,7 @@ public class C7742f extends AbstractC7749m {
                                 m35703M0(iMax2);
                                 this.f33391Z[r18] = C7741e.b.FIXED;
                                 r17 = r18;
-                                r111 = r17 == true ? 1 : 0;
+                                r111 = r17 != 0 ? 1 : 0;
                             }
                             if (r14 == 0) {
                                 bVar = this.f33391Z[i10];
@@ -728,17 +728,17 @@ public class C7742f extends AbstractC7749m {
                 M35818x1 = m35818x1(this.f33455R0);
                 WeakReference weakReference = this.f33474k1;
                 if (weakReference == null || weakReference.get() == null) {
-                    r18 = z9;
+                    r18 = z9 ? 1 : 0;
                 } else {
                     boolean z12 = z9;
                     try {
                         m35787C1((C7740d) this.f33474k1.get(), this.f33455R0.m34900q(this.f33381P));
                         this.f33474k1 = null;
-                        r18 = z12;
+                        r18 = z12 ? 1 : 0;
                     } catch (Exception e11) {
                         e = e11;
                         M35818x1 = M35818x1;
-                        r18 = z12;
+                        r18 = z12 ? 1 : 0;
                         e.printStackTrace();
                         System.out.println("EXCEPTION : " + e);
                     }
@@ -758,7 +758,7 @@ public class C7742f extends AbstractC7749m {
                     m35786B1((C7740d) this.f33477n1.get(), this.f33455R0.m34900q(this.f33382Q));
                     this.f33477n1 = null;
                 }
-                if (M35818x1 != 0) {
+                if (M35818x1) {
                     this.f33455R0.m34884A();
                 }
             } catch (Exception e12) {
@@ -766,16 +766,16 @@ public class C7742f extends AbstractC7749m {
                 i10 = i13;
                 r18 = z9;
                 c9 = c10;
-                M35818x1 = r114;
+                M35818x1 = r114 != 0;
             }
-            if (M35818x1 != 0) {
+            if (M35818x1) {
                 M35814b2 = m35814b2(this.f33455R0, AbstractC7747k.f33534a);
             } else {
                 mo35771r1(this.f33455R0, zM35809V1);
                 while (i11 < size) {
                     ((C7741e) this.f33548L0.get(i11)).mo35771r1(this.f33455R0, zM35809V1);
                 }
-                M35814b2 = i10;
+                M35814b2 = i10 != 0;
             }
             if (z11 || i17 >= 8 || !AbstractC7747k.f33534a[c9]) {
                 r19 = M35814b2 == true ? 1 : 0;
@@ -784,15 +784,15 @@ public class C7742f extends AbstractC7749m {
                 int iMax5 = i19;
                 int iMax6 = iMax5;
                 while (i19 < size) {
-                    r9 = M35814b2;
+                    r9 = M35814b2 ? 1 : 0;
                     C7741e c7741e3 = (C7741e) this.f33548L0.get(i19);
                     iMax5 = Math.max(iMax5, c7741e3.f33403f0 + c7741e3.m35720W());
                     iMax6 = Math.max(iMax6, c7741e3.f33405g0 + c7741e3.m35782x());
                     i19++;
-                    r9 = r9 == true ? 1 : 0;
+                    r9 = r9 != 0 ? 1 : 0;
                 }
-                r9 = M35814b2;
-                ?? r116 = r9;
+                r9 = M35814b2 ? 1 : 0;
+                int r116 = r9;
                 int iMax7 = Math.max(this.f33417m0, iMax5);
                 int iMax8 = Math.max(this.f33419n0, iMax6);
                 C7741e.b bVar8 = C7741e.b.WRAP_CONTENT;
@@ -803,15 +803,15 @@ public class C7742f extends AbstractC7749m {
                     r19 = r116;
                     m35755l1(iMax7);
                     this.f33391Z[i10] = bVar8;
-                    ?? r117 = r18;
-                    r19 = r117 == true ? 1 : 0;
+                    int r117 = r18;
+                    r19 = r117 != 0 ? 1 : 0;
                     r113 = r117;
                 }
                 if (bVar4 == bVar8 && m35782x() < iMax8) {
                     m35703M0(iMax8);
                     this.f33391Z[r18] = bVar8;
                     r113 = r18;
-                    r19 = r113 == true ? 1 : 0;
+                    r19 = r113 != 0 ? 1 : 0;
                 }
             }
             iMax = Math.max(this.f33417m0, m35720W());
@@ -820,8 +820,8 @@ public class C7742f extends AbstractC7749m {
             if (iMax > m35720W()) {
                 m35755l1(iMax);
                 this.f33391Z[i10] = C7741e.b.FIXED;
-                ?? r118 = r18;
-                r110 = r118 == true ? 1 : 0;
+                int r118 = r18;
+                r110 = r118 != 0 ? 1 : 0;
                 r13 = r118;
             }
             iMax2 = Math.max(this.f33419n0, m35782x());
@@ -831,7 +831,7 @@ public class C7742f extends AbstractC7749m {
                 m35703M0(iMax2);
                 this.f33391Z[r18] = C7741e.b.FIXED;
                 r17 = r18;
-                r111 = r17 == true ? 1 : 0;
+                r111 = r17 != 0 ? 1 : 0;
             }
             if (r14 == 0) {
                 bVar = this.f33391Z[i10];
@@ -842,14 +842,14 @@ public class C7742f extends AbstractC7749m {
                     r14 = r14;
                     r111 = r111;
                 } else {
-                    ?? r10 = r18;
-                    this.f33471h1 = r10;
+                    int r10 = r18;
+                    this.f33471h1 = r10 != 0;
                     this.f33391Z[i10] = C7741e.b.FIXED;
                     m35755l1(i9);
-                    boolean z13 = r10 == true ? 1 : 0;
+                    boolean z13 = r10 != 0;
                     r111 = z13 ? 1 : 0;
                     r8 = r10;
-                    r14 = z13;
+                    r14 = z13 ? 1 : 0;
                 }
                 if (this.f33391Z[r8] == bVar2 || i8 <= 0 || m35782x() <= i8) {
                     r14 = r17;
@@ -857,7 +857,7 @@ public class C7742f extends AbstractC7749m {
                     r15 = r14;
                     r112 = r111;
                 } else {
-                    this.f33472i1 = r8;
+                    this.f33472i1 = r8 != 0;
                     this.f33391Z[r8] = C7741e.b.FIXED;
                     m35703M0(i8);
                     i12 = 8;
