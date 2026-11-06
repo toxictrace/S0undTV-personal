@@ -2,6 +2,9 @@ name: Build reconstructed Sound TV
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - reconstruction
 
 permissions:
   contents: read
