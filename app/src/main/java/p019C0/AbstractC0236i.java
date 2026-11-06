@@ -192,7 +192,7 @@ public abstract class AbstractC0236i {
             int iM115h;
             int iM115h2;
             boolean zM114g;
-            ?? r8;
+            int r8;
             AbstractC1315o.m5650d(eVar.f845a == 1);
             byte[] bArr = new byte[eVar.f847c.remaining()];
             eVar.f847c.asReadOnlyBuffer().get(bArr);
@@ -253,7 +253,7 @@ public abstract class AbstractC0236i {
                     z8 = zM114g;
                 }
                 iM115h2 = iM115h4;
-                r8 = z8;
+                r8 = z8 ? 1 : 0;
             }
             int iM115h5 = c0115f.m115h(4);
             int iM115h6 = c0115f.m115h(4);

@@ -1219,8 +1219,8 @@ public abstract class AbstractC0235h {
     /* JADX WARN: Type inference failed for: r9v5 */
     /* JADX INFO: renamed from: G */
     private static void m878G(C0238k c0238k, boolean z8, int i8) {
-        ?? r9;
-        ?? r8;
+        int r9;
+        int r8;
         boolean zM940e;
         boolean zM940e2;
         if (z8) {
@@ -1236,8 +1236,8 @@ public abstract class AbstractC0235h {
                     c0238k.m946m(4);
                 }
                 c0238k.m946m(15);
-                r8 = zM940e4;
-                r9 = zM940e3;
+                r8 = zM940e4 ? 1 : 0;
+                r9 = zM940e3 ? 1 : 0;
             } else {
                 zM940e = false;
                 r8 = zM940e4;
