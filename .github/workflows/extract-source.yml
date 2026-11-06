@@ -44,6 +44,8 @@ jobs:
             exit 1
           fi
 
+          # Keep repository-managed workflows; the Actions token cannot add workflow files.
+          rm -rf ".bundle-extract/$ROOT/.github"
           cp -a ".bundle-extract/$ROOT/." .
           rm -rf .bundle-extract "$ARCHIVE"
 
