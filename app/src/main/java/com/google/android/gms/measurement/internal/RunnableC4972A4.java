@@ -85,200 +85,118 @@ final class RunnableC4972A4 implements Runnable {
     /* JADX WARN: Type inference failed for: r6v3 */
     @Override // java.lang.Runnable
     public final void run() throws Throwable {
-        HttpURLConnection httpURLConnection;
-        OutputStream outputStream;
-        OutputStream outputStream2;
-        ?? r8;
-        OutputStream outputStream3;
-        ?? r9;
-        OutputStream outputStream4;
-        InputStream inputStream;
-        C4980B4 c4980b4 = this.f21725s;
-        c4980b4.mo25159g();
-        int i8 = 0;
+        HttpURLConnection connection = null;
+        OutputStream requestOutput = null;
+        int responseCode = 0;
+        Map responseHeaders = null;
+        C4980B4 task = this.f21725s;
+        task.mo25159g();
         try {
-            URL url = this.f21720n;
-            int i9 = AbstractC4857o0.f21495a;
-            URLConnection uRLConnectionOpenConnection = url.openConnection();
-            if (!(uRLConnectionOpenConnection instanceof HttpURLConnection)) {
+            URLConnection opened = this.f21720n.openConnection();
+            int apiLevel = AbstractC4857o0.f21495a;
+            if (!(opened instanceof HttpURLConnection)) {
                 throw new IOException("Failed to obtain HTTP connection");
             }
-            httpURLConnection = (HttpURLConnection) uRLConnectionOpenConnection;
-            httpURLConnection.setDefaultUseCaches(false);
-            C5140X2 c5140x2 = c4980b4.f21719a;
-            c5140x2.m25422w();
-            httpURLConnection.setConnectTimeout(DateTimeConstants.MILLIS_PER_MINUTE);
-            c5140x2.m25422w();
-            httpURLConnection.setReadTimeout(61000);
-            httpURLConnection.setInstanceFollowRedirects(false);
-            ?? r10 = 1;
-            httpURLConnection.setDoInput(true);
-            try {
-                try {
-                    Map map = this.f21724r;
-                    if (map != null) {
-                        for (Map.Entry entry : map.entrySet()) {
-                            httpURLConnection.addRequestProperty((String) entry.getKey(), (String) entry.getValue());
-                        }
-                    }
-                    byte[] bArr = this.f21721o;
-                    if (bArr != null) {
-                        try {
-                            c5140x2.mo25156c();
-                            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-                            GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(byteArrayOutputStream);
-                            gZIPOutputStream.write(bArr);
-                            gZIPOutputStream.close();
-                            byteArrayOutputStream.close();
-                            byte[] byteArray = byteArrayOutputStream.toByteArray();
-                            C5273o2 c5273o2M25595w = this.f21725s.f21719a.mo25154a().m25595w();
-                            int length = byteArray.length;
-                            c5273o2M25595w.m25571b("Uploading data. size", Integer.valueOf(length));
-                            httpURLConnection.setDoOutput(true);
-                            httpURLConnection.addRequestProperty("Content-Encoding", "gzip");
-                            httpURLConnection.setFixedLengthStreamingMode(length);
-                            httpURLConnection.connect();
-                            OutputStream outputStream5 = httpURLConnection.getOutputStream();
-                            try {
-                                outputStream5.write(byteArray);
-                                outputStream5.close();
-                                r10 = outputStream5;
-                            } catch (IOException e9) {
-                                e = e9;
-                                r9 = 0;
-                                outputStream4 = outputStream5;
-                                if (outputStream4 != null) {
-                                    try {
-                                        outputStream4.close();
-                                    } catch (IOException e10) {
-                                        this.f21725s.f21719a.mo25154a().m25587o().m25572c("Error closing HTTP compressed POST connection output stream. appId", C5289q2.m25582x(this.f21723q), e10);
-                                    }
-                                }
-                                if (httpURLConnection != null) {
-                                    httpURLConnection.disconnect();
-                                }
-                                m25161b(i8, e, null, r9);
-                            } catch (Throwable th) {
-                                th = th;
-                                r8 = 0;
-                                outputStream3 = outputStream5;
-                                if (outputStream3 != null) {
-                                    try {
-                                        outputStream3.close();
-                                    } catch (IOException e11) {
-                                        this.f21725s.f21719a.mo25154a().m25587o().m25572c("Error closing HTTP compressed POST connection output stream. appId", C5289q2.m25582x(this.f21723q), e11);
-                                    }
-                                }
-                                if (httpURLConnection != null) {
-                                    httpURLConnection.disconnect();
-                                }
-                                m25161b(i8, null, null, r8);
-                                throw th;
-                            }
-                        } catch (IOException e12) {
-                            this.f21725s.f21719a.mo25154a().m25587o().m25571b("Failed to gzip post request content", e12);
-                            throw e12;
-                        }
-                    }
-                    int responseCode = httpURLConnection.getResponseCode();
-                    try {
-                        try {
-                            Map<String, List<String>> headerFields = httpURLConnection.getHeaderFields();
-                            try {
-                                ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
-                                inputStream = httpURLConnection.getInputStream();
-                                try {
-                                    byte[] bArr2 = new byte[1024];
-                                    while (true) {
-                                        int i10 = inputStream.read(bArr2);
-                                        if (i10 <= 0) {
-                                            byte[] byteArray2 = byteArrayOutputStream2.toByteArray();
-                                            inputStream.close();
-                                            httpURLConnection.disconnect();
-                                            m25161b(responseCode, null, byteArray2, headerFields);
-                                            return;
-                                        }
-                                        byteArrayOutputStream2.write(bArr2, 0, i10);
-                                    }
-                                } catch (Throwable th2) {
-                                    th = th2;
-                                    if (inputStream != null) {
-                                        inputStream.close();
-                                    }
-                                    throw th;
-                                }
-                            } catch (Throwable th3) {
-                                th = th3;
-                                inputStream = null;
-                            }
-                        } catch (IOException e13) {
-                            i8 = responseCode;
-                            e = e13;
-                            outputStream2 = null;
-                            r9 = outputStream2;
-                            outputStream4 = outputStream2;
-                            if (outputStream4 != null) {
-                                outputStream4.close();
-                            }
-                            if (httpURLConnection != null) {
-                                httpURLConnection.disconnect();
-                            }
-                            m25161b(i8, e, null, r9);
-                        } catch (Throwable th4) {
-                            i8 = responseCode;
-                            th = th4;
-                            outputStream = null;
-                            r8 = outputStream;
-                            outputStream3 = outputStream;
-                            if (outputStream3 != null) {
-                                outputStream3.close();
-                            }
-                            if (httpURLConnection != null) {
-                                httpURLConnection.disconnect();
-                            }
-                            m25161b(i8, null, null, r8);
-                            throw th;
-                        }
-                    } catch (IOException e14) {
-                        i8 = responseCode;
-                        e = e14;
-                        r9 = r10;
-                        outputStream4 = null;
-                        if (outputStream4 != null) {
-                            outputStream4.close();
-                        }
-                        if (httpURLConnection != null) {
-                            httpURLConnection.disconnect();
-                        }
-                        m25161b(i8, e, null, r9);
-                    } catch (Throwable th5) {
-                        i8 = responseCode;
-                        th = th5;
-                        r8 = r10;
-                        outputStream3 = null;
-                        if (outputStream3 != null) {
-                            outputStream3.close();
-                        }
-                        if (httpURLConnection != null) {
-                            httpURLConnection.disconnect();
-                        }
-                        m25161b(i8, null, null, r8);
-                        throw th;
-                    }
-                } catch (IOException e15) {
-                    e = e15;
+            connection = (HttpURLConnection) opened;
+            connection.setDefaultUseCaches(false);
+            C5140X2 clock = task.f21719a;
+            clock.m25422w();
+            connection.setConnectTimeout(DateTimeConstants.MILLIS_PER_MINUTE);
+            clock.m25422w();
+            connection.setReadTimeout(61000);
+            connection.setInstanceFollowRedirects(false);
+            connection.setDoInput(true);
+
+            Map requestHeaders = this.f21724r;
+            if (requestHeaders != null) {
+                for (Map.Entry entry : requestHeaders.entrySet()) {
+                    connection.addRequestProperty(
+                            (String) entry.getKey(), (String) entry.getValue());
                 }
-            } catch (Throwable th6) {
-                th = th6;
             }
-        } catch (IOException e16) {
-            e = e16;
-            httpURLConnection = null;
-            outputStream2 = null;
-        } catch (Throwable th7) {
-            th = th7;
-            httpURLConnection = null;
-            outputStream = null;
+
+            byte[] requestBody = this.f21721o;
+            if (requestBody != null) {
+                byte[] compressed;
+                try {
+                    clock.mo25156c();
+                    ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+                    GZIPOutputStream gzip = new GZIPOutputStream(buffer);
+                    gzip.write(requestBody);
+                    gzip.close();
+                    buffer.close();
+                    compressed = buffer.toByteArray();
+                } catch (IOException e) {
+                    task.f21719a.mo25154a().m25587o()
+                            .m25571b("Failed to gzip post request content", e);
+                    throw e;
+                }
+
+                C5273o2 logger = task.f21719a.mo25154a().m25595w();
+                logger.m25571b("Uploading data. size", Integer.valueOf(compressed.length));
+                connection.setDoOutput(true);
+                connection.addRequestProperty("Content-Encoding", "gzip");
+                connection.setFixedLengthStreamingMode(compressed.length);
+                connection.connect();
+                requestOutput = connection.getOutputStream();
+                requestOutput.write(compressed);
+                requestOutput.close();
+                requestOutput = null;
+            }
+
+            responseCode = connection.getResponseCode();
+            responseHeaders = connection.getHeaderFields();
+            ByteArrayOutputStream responseBuffer = new ByteArrayOutputStream();
+            InputStream responseInput = null;
+            try {
+                responseInput = connection.getInputStream();
+                byte[] chunk = new byte[1024];
+                while (true) {
+                    int count = responseInput.read(chunk);
+                    if (count <= 0) {
+                        break;
+                    }
+                    responseBuffer.write(chunk, 0, count);
+                }
+            } finally {
+                if (responseInput != null) {
+                    responseInput.close();
+                }
+            }
+
+            byte[] responseBody = responseBuffer.toByteArray();
+            connection.disconnect();
+            connection = null;
+            task.m25161b(responseCode, null, responseBody, responseHeaders);
+        } catch (IOException e) {
+            if (requestOutput != null) {
+                try {
+                    requestOutput.close();
+                } catch (IOException closeError) {
+                    task.f21719a.mo25154a().m25587o().m25572c(
+                            "Error closing HTTP compressed POST connection output stream. appId",
+                            C5289q2.m25582x(this.f21723q), closeError);
+                }
+            }
+            if (connection != null) {
+                connection.disconnect();
+            }
+            task.m25161b(responseCode, e, null, responseHeaders);
+        } catch (Throwable failure) {
+            if (requestOutput != null) {
+                try {
+                    requestOutput.close();
+                } catch (IOException closeError) {
+                    task.f21719a.mo25154a().m25587o().m25572c(
+                            "Error closing HTTP compressed POST connection output stream. appId",
+                            C5289q2.m25582x(this.f21723q), closeError);
+                }
+            }
+            if (connection != null) {
+                connection.disconnect();
+            }
+            task.m25161b(responseCode, null, null, responseHeaders);
+            throw failure;
         }
     }
 }

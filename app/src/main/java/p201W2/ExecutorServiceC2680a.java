@@ -337,13 +337,13 @@ public final class ExecutorServiceC2680a implements ExecutorService, AutoCloseab
         public static final e f11288a = new a();
 
         /* JADX INFO: renamed from: b */
-        public static final e f11289b;
+        public static final e f11289b = new b();
 
         /* JADX INFO: renamed from: c */
-        public static final e f11290c;
+        public static final e f11290c = new c();
 
         /* JADX INFO: renamed from: d */
-        public static final e f11291d;
+        public static final e f11291d = f11289b;
 
         /* JADX INFO: renamed from: W2.a$e$b */
         /* JADX INFO: compiled from: r8-map-id-288452cfc58b8e65a6f3689b191c972162b5af6c7039568f0ae89966c4dd1624 */
@@ -376,12 +376,7 @@ public final class ExecutorServiceC2680a implements ExecutorService, AutoCloseab
             }
         }
 
-        static {
-            b bVar = new b();
-            f11289b = bVar;
-            f11290c = new c();
-            f11291d = bVar;
-        }
+
 
         /* JADX INFO: renamed from: a */
         void mo12661a(Throwable th);

@@ -533,8 +533,8 @@ public abstract class AbstractC5564a extends AbstractC1972a implements Interface
         }
         f24126q = z8;
         f24127r = new C5570g(AbstractC5564a.class);
-        ?? r8 = 0;
-        r8 = 0;
+        Throwable r8 = null;
+        r8 = null;
         try {
             fVar = new j();
             th = null;
@@ -549,7 +549,7 @@ public abstract class AbstractC5564a extends AbstractC1972a implements Interface
             }
         }
         f24128s = fVar;
-        if (r8 != 0) {
+        if (r8 != null) {
             C5570g c5570g = f24127r;
             Logger loggerM27766a = c5570g.m27766a();
             Level level = Level.SEVERE;

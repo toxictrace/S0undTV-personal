@@ -319,7 +319,7 @@ public class Chip extends AbstractC3409h implements C5423a.a, InterfaceC0726p, C
     /* JADX WARN: Type inference failed for: r0v0, types: [boolean, int] */
     /* JADX INFO: renamed from: l */
     private int[] m26670l() {
-        ?? IsEnabled = isEnabled();
+        int IsEnabled = isEnabled() ? 1 : 0;
         int i8 = IsEnabled;
         if (this.f23347z) {
             i8 = IsEnabled + 1;
