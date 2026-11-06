@@ -47,7 +47,7 @@ public abstract class AbstractC7738b {
         boolean z9;
         boolean z10;
         float f9;
-        ?? r8;
+        C7409d r8;
         C7409d c7409d2;
         C7740d c7740d;
         C7414i c7414i;
@@ -93,7 +93,7 @@ public abstract class AbstractC7738b {
                 z10 = false;
             }
         }
-        ?? r14 = c7741e;
+        C7741e r14 = c7741e;
         boolean z12 = false;
         while (true) {
             f9 = f10;

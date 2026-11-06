@@ -271,7 +271,7 @@ abstract class AbstractC1587e {
     /* JADX WARN: Type inference failed for: r19v7 */
     /* JADX INFO: renamed from: g */
     static AbstractC1592j.b[] m7425g(Context context, C1588f c1588f, String str, CancellationSignal cancellationSignal) {
-        ?? r19;
+        a r19;
         a aVar;
         AbstractC6061a.m30567c("FontProvider.query");
         try {
@@ -315,7 +315,7 @@ abstract class AbstractC1587e {
                     }
                 } catch (Throwable th) {
                     th = th;
-                    r19 = context;
+                    r19 = aVarM7418a;
                     if (cursorMo7426a != null) {
                         cursorMo7426a.close();
                     }

@@ -93,12 +93,13 @@ public class C2918n implements InterfaceC2891C {
         }
         Object obj = aVar.f12200p;
         Object objE = AbstractC2870b.m13422e();
-        ?? r8 = aVar.f12202r;
+        int r8 = aVar.f12202r;
+        C2918n owner = c2918n;
         try {
             if (r8 != 0) {
                 if (r8 == 1) {
                     closeable2 = (Closeable) aVar.f12199o;
-                    r8 = (C2918n) aVar.f12198n;
+                    owner = (C2918n) aVar.f12198n;
                     try {
                         AbstractC2284p.m10703b(obj);
                         AbstractC4373c.m22937a(closeable2, null);
@@ -148,7 +149,7 @@ public class C2918n implements InterfaceC2891C {
                         return obj;
                     }
                 } catch (Throwable th7) {
-                    r8 = c2918n;
+                    owner = c2918n;
                     closeable2 = fileInputStream;
                     th2 = th7;
                     throw th2;
@@ -178,7 +179,7 @@ public class C2918n implements InterfaceC2891C {
             }
             return objE;
         } catch (FileNotFoundException unused2) {
-            c2918n = r8;
+            c2918n = owner;
         }
     }
 
