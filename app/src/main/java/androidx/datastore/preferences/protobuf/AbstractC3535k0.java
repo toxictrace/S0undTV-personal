@@ -29,168 +29,59 @@ public abstract class AbstractC3535k0 {
     /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
     /* JADX INFO: renamed from: androidx.datastore.preferences.protobuf.k0$b */
     /* JADX INFO: compiled from: r8-map-id-288452cfc58b8e65a6f3689b191c972162b5af6c7039568f0ae89966c4dd1624 */
-    public static class b {
+    public enum b {
+        DOUBLE(c.DOUBLE, 1),
+        FLOAT(c.FLOAT, 5),
+        INT64(c.LONG, 0),
+        UINT64(c.LONG, 0),
+        INT32(c.INT, 0),
+        FIXED64(c.LONG, 1),
+        FIXED32(c.INT, 5),
+        BOOL(c.BOOLEAN, 0),
+        STRING(c.STRING, 2),
+        GROUP(c.MESSAGE, 3),
+        MESSAGE(c.MESSAGE, 2),
+        BYTES(c.BYTE_STRING, 2),
+        UINT32(c.INT, 0),
+        ENUM(c.ENUM, 0),
+        SFIXED32(c.INT, 5),
+        SFIXED64(c.LONG, 1),
+        SINT32(c.INT, 0),
+        SINT64(c.LONG, 0);
 
-        /* JADX INFO: renamed from: A */
-        public static final b f15285A;
+        public static final b f15293p = DOUBLE;
+        public static final b f15294q = FLOAT;
+        public static final b f15295r = INT64;
+        public static final b f15296s = UINT64;
+        public static final b f15297t = INT32;
+        public static final b f15298u = FIXED64;
+        public static final b f15299v = FIXED32;
+        public static final b f15300w = BOOL;
+        public static final b f15301x = STRING;
+        public static final b f15302y = GROUP;
+        public static final b f15303z = MESSAGE;
+        public static final b f15285A = BYTES;
+        public static final b f15286B = UINT32;
+        public static final b f15287C = ENUM;
+        public static final b f15288D = SFIXED32;
+        public static final b f15289E = SFIXED64;
+        public static final b f15290F = SINT32;
+        public static final b f15291G = SINT64;
 
-        /* JADX INFO: renamed from: B */
-        public static final b f15286B;
-
-        /* JADX INFO: renamed from: C */
-        public static final b f15287C;
-
-        /* JADX INFO: renamed from: D */
-        public static final b f15288D;
-
-        /* JADX INFO: renamed from: E */
-        public static final b f15289E;
-
-        /* JADX INFO: renamed from: F */
-        public static final b f15290F;
-
-        /* JADX INFO: renamed from: G */
-        public static final b f15291G;
-
-        /* JADX INFO: renamed from: H */
-        private static final /* synthetic */ b[] f15292H;
-
-        /* JADX INFO: renamed from: p */
-        public static final b f15293p;
-
-        /* JADX INFO: renamed from: q */
-        public static final b f15294q;
-
-        /* JADX INFO: renamed from: r */
-        public static final b f15295r;
-
-        /* JADX INFO: renamed from: s */
-        public static final b f15296s;
-
-        /* JADX INFO: renamed from: t */
-        public static final b f15297t;
-
-        /* JADX INFO: renamed from: u */
-        public static final b f15298u;
-
-        /* JADX INFO: renamed from: v */
-        public static final b f15299v;
-
-        /* JADX INFO: renamed from: w */
-        public static final b f15300w;
-
-        /* JADX INFO: renamed from: x */
-        public static final b f15301x;
-
-        /* JADX INFO: renamed from: y */
-        public static final b f15302y;
-
-        /* JADX INFO: renamed from: z */
-        public static final b f15303z;
-
-        /* JADX INFO: renamed from: n */
         private final c f15304n;
-
-        /* JADX INFO: renamed from: o */
         private final int f15305o;
 
-        /* JADX INFO: renamed from: androidx.datastore.preferences.protobuf.k0$b$a */
-        /* JADX INFO: compiled from: r8-map-id-288452cfc58b8e65a6f3689b191c972162b5af6c7039568f0ae89966c4dd1624 */
-        final enum a extends b {
-            a(String str, int i8, c cVar, int i9) {
-                super(str, i8, cVar, i9);
-            }
+        private b(c javaType, int wireType) {
+            this.f15304n = javaType;
+            this.f15305o = wireType;
         }
 
-        /* JADX INFO: renamed from: androidx.datastore.preferences.protobuf.k0$b$b, reason: collision with other inner class name */
-        /* JADX INFO: compiled from: r8-map-id-288452cfc58b8e65a6f3689b191c972162b5af6c7039568f0ae89966c4dd1624 */
-        final enum C8087b extends b {
-            C8087b(String str, int i8, c cVar, int i9) {
-                super(str, i8, cVar, i9);
-            }
-        }
-
-        /* JADX INFO: renamed from: androidx.datastore.preferences.protobuf.k0$b$c */
-        /* JADX INFO: compiled from: r8-map-id-288452cfc58b8e65a6f3689b191c972162b5af6c7039568f0ae89966c4dd1624 */
-        final enum c extends b {
-            c(String str, int i8, c cVar, int i9) {
-                super(str, i8, cVar, i9);
-            }
-        }
-
-        /* JADX INFO: renamed from: androidx.datastore.preferences.protobuf.k0$b$d */
-        /* JADX INFO: compiled from: r8-map-id-288452cfc58b8e65a6f3689b191c972162b5af6c7039568f0ae89966c4dd1624 */
-        final enum d extends b {
-            d(String str, int i8, c cVar, int i9) {
-                super(str, i8, cVar, i9);
-            }
-        }
-
-        static {
-            b bVar = new b("DOUBLE", 0, c.DOUBLE, 1);
-            f15293p = bVar;
-            b bVar2 = new b("FLOAT", 1, c.FLOAT, 5);
-            f15294q = bVar2;
-            c cVar = c.LONG;
-            b bVar3 = new b("INT64", 2, cVar, 0);
-            f15295r = bVar3;
-            b bVar4 = new b("UINT64", 3, cVar, 0);
-            f15296s = bVar4;
-            c cVar2 = c.INT;
-            b bVar5 = new b("INT32", 4, cVar2, 0);
-            f15297t = bVar5;
-            b bVar6 = new b("FIXED64", 5, cVar, 1);
-            f15298u = bVar6;
-            b bVar7 = new b("FIXED32", 6, cVar2, 5);
-            f15299v = bVar7;
-            b bVar8 = new b("BOOL", 7, c.BOOLEAN, 0);
-            f15300w = bVar8;
-            a aVar = new a("STRING", 8, c.STRING, 2);
-            f15301x = aVar;
-            c cVar3 = c.MESSAGE;
-            C8087b c8087b = new C8087b("GROUP", 9, cVar3, 3);
-            f15302y = c8087b;
-            c cVar4 = new c("MESSAGE", 10, cVar3, 2);
-            f15303z = cVar4;
-            d dVar = new d("BYTES", 11, c.BYTE_STRING, 2);
-            f15285A = dVar;
-            b bVar9 = new b("UINT32", 12, cVar2, 0);
-            f15286B = bVar9;
-            b bVar10 = new b("ENUM", 13, c.ENUM, 0);
-            f15287C = bVar10;
-            b bVar11 = new b("SFIXED32", 14, cVar2, 5);
-            f15288D = bVar11;
-            b bVar12 = new b("SFIXED64", 15, cVar, 1);
-            f15289E = bVar12;
-            b bVar13 = new b("SINT32", 16, cVar2, 0);
-            f15290F = bVar13;
-            b bVar14 = new b("SINT64", 17, cVar, 0);
-            f15291G = bVar14;
-            f15292H = new b[]{bVar, bVar2, bVar3, bVar4, bVar5, bVar6, bVar7, bVar8, aVar, c8087b, cVar4, dVar, bVar9, bVar10, bVar11, bVar12, bVar13, bVar14};
-        }
-
-        public static b valueOf(String str) {
-            return (b) Enum.valueOf(b.class, str);
-        }
-
-        public static b[] values() {
-            return (b[]) f15292H.clone();
-        }
-
-        /* JADX INFO: renamed from: b */
         public c m16707b() {
             return this.f15304n;
         }
 
-        /* JADX INFO: renamed from: f */
         public int m16708f() {
             return this.f15305o;
-        }
-
-        private b(String str, int i8, c cVar, int i9) {
-            super(str, i8);
-            this.f15304n = cVar;
-            this.f15305o = i9;
         }
     }
 

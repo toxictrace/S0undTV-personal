@@ -152,41 +152,22 @@ class C5875g {
     /* JADX WARN: Type inference failed for: r1v7, types: [java.io.Closeable] */
     /* JADX INFO: renamed from: i */
     Map m29476i(String str, boolean z8) throws Throwable {
-        Throwable th;
-        FileInputStream fileInputStream;
-        Exception e9;
-        File fileM29472a = z8 ? m29472a(str) : m29473b(str);
-        if (!fileM29472a.exists() || fileM29472a.length() == 0) {
-            m29469n(fileM29472a, "The file has a length of zero for session: " + str);
+        File file = z8 ? m29472a(str) : m29473b(str);
+        if (!file.exists() || file.length() == 0) {
+            m29469n(file, "The file has a length of zero for session: " + str);
             return Collections.EMPTY_MAP;
         }
+
+        FileInputStream input = null;
         try {
-            try {
-                fileInputStream = new FileInputStream(fileM29472a);
-                try {
-                    Map mapM29463e = m29463e(AbstractC4295j.m22509B(fileInputStream));
-                    AbstractC4295j.m22515f(fileInputStream, "Failed to close user metadata file.");
-                    return mapM29463e;
-                } catch (Exception e10) {
-                    e9 = e10;
-                    C2969g.m13753f().m13763l("Error deserializing user metadata.", e9);
-                    m29468m(fileM29472a);
-                    AbstractC4295j.m22515f(fileInputStream, "Failed to close user metadata file.");
-                    return Collections.EMPTY_MAP;
-                }
-            } catch (Throwable th2) {
-                th = th2;
-                AbstractC4295j.m22515f(fileInputStream, "Failed to close user metadata file.");
-                throw th;
-            }
-        } catch (Exception e11) {
-            fileInputStream = null;
-            e9 = e11;
-        } catch (Throwable th3) {
-            FileInputStream r8 = null;
-            th = th3;
-            AbstractC4295j.m22515f(r8, "Failed to close user metadata file.");
-            throw th;
+            input = new FileInputStream(file);
+            return m29463e(AbstractC4295j.m22509B(input));
+        } catch (Exception e) {
+            C2969g.m13753f().m13763l("Error deserializing user metadata.", e);
+            m29468m(file);
+            return Collections.EMPTY_MAP;
+        } finally {
+            AbstractC4295j.m22515f(input, "Failed to close user metadata file.");
         }
     }
 

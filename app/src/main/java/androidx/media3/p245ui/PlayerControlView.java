@@ -1524,7 +1524,7 @@ public class PlayerControlView extends FrameLayout {
                             if (jM36862o >= j12) {
                                 long[] jArr = this.f18281P0;
                                 if (i8 == jArr.length) {
-                                    ?? length = jArr.length == 0 ? z10 : jArr.length * 2;
+                                    int length = jArr.length == 0 ? 1 : jArr.length * 2;
                                     this.f18281P0 = Arrays.copyOf(jArr, (int) length);
                                     this.f18283Q0 = Arrays.copyOf(this.f18283Q0, (int) length);
                                 }
@@ -2210,7 +2210,7 @@ public class PlayerControlView extends FrameLayout {
         ImageView imageView2;
         final PlayerControlView playerControlView2;
         Context context2;
-        ?? r9;
+        Method r9;
         InterfaceC3953F interfaceC3953F2;
         Resources resources;
         ImageView imageView3;
@@ -2465,7 +2465,7 @@ public class PlayerControlView extends FrameLayout {
                         imageView2 = imageView;
                         playerControlView2 = playerControlView;
                         context2 = context;
-                        ?? r10 = method3;
+                        Method r10 = method3;
                         playerControlView2.f18295b0 = r10;
                         r9 = r10;
                     }
@@ -2685,7 +2685,7 @@ public class PlayerControlView extends FrameLayout {
                     imageView2 = imageView;
                     playerControlView2 = playerControlView;
                     context2 = context;
-                    ?? r11 = method3;
+                    Method r11 = method3;
                     playerControlView2.f18295b0 = r11;
                     r9 = r11;
                 }
@@ -2930,7 +2930,7 @@ public class PlayerControlView extends FrameLayout {
             imageView2 = imageView;
             playerControlView2 = playerControlView;
             context2 = context;
-            ?? r12 = method3;
+            Method r12 = method3;
             playerControlView2.f18295b0 = r12;
             r9 = r12;
         }

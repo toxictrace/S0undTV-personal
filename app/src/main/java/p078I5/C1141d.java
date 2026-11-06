@@ -333,7 +333,7 @@ public final class C1141d implements InterfaceC1152o {
     /* JADX INFO: renamed from: b */
     public Object mo5087b(InterfaceC2717e interfaceC2717e) throws Throwable {
         b bVar;
-        ?? r8;
+        InterfaceC8012a r8;
         InterfaceC8012a interfaceC8012a;
         C1141d c1141d;
         String strM2607b;
@@ -354,7 +354,7 @@ public final class C1141d implements InterfaceC1152o {
         }
         Object objM2608a = bVar.f4537p;
         Object objE = AbstractC2870b.m13422e();
-        ?? r9 = bVar.f4539r;
+        int r9 = bVar.f4539r;
         try {
             if (r9 == 0) {
                 AbstractC2284p.m10703b(objM2608a);

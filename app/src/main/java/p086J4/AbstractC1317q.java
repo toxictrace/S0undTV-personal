@@ -83,113 +83,57 @@ public abstract class AbstractC1317q {
     /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
     /* JADX INFO: renamed from: J4.q$c */
     /* JADX INFO: compiled from: r8-map-id-288452cfc58b8e65a6f3689b191c972162b5af6c7039568f0ae89966c4dd1624 */
-    static abstract class c implements InterfaceC1316p {
-
-        /* JADX INFO: renamed from: n */
-        public static final c f5188n = new a("ALWAYS_TRUE", 0);
-
-        /* JADX INFO: renamed from: o */
-        public static final c f5189o = new b("ALWAYS_FALSE", 1);
-
-        /* JADX INFO: renamed from: p */
-        public static final c f5190p = new C8030c("IS_NULL", 2);
-
-        /* JADX INFO: renamed from: q */
-        public static final c f5191q = new d("NOT_NULL", 3);
-
-        /* JADX INFO: renamed from: r */
-        private static final /* synthetic */ c[] f5192r = m5678b();
-
-        /* JADX INFO: renamed from: J4.q$c$a */
-        /* JADX INFO: compiled from: r8-map-id-288452cfc58b8e65a6f3689b191c972162b5af6c7039568f0ae89966c4dd1624 */
-        final enum a extends c {
-            a(String str, int i8) {
-                super(str, i8);
-            }
-
-            @Override // p086J4.InterfaceC1316p
+    enum c implements InterfaceC1316p {
+        ALWAYS_TRUE {
+            @Override
             public boolean apply(Object obj) {
                 return true;
             }
 
-            @Override // java.lang.Enum
+            @Override
             public String toString() {
                 return "Predicates.alwaysTrue()";
             }
-        }
-
-        /* JADX INFO: renamed from: J4.q$c$b */
-        /* JADX INFO: compiled from: r8-map-id-288452cfc58b8e65a6f3689b191c972162b5af6c7039568f0ae89966c4dd1624 */
-        final enum b extends c {
-            b(String str, int i8) {
-                super(str, i8);
-            }
-
-            @Override // p086J4.InterfaceC1316p
+        },
+        ALWAYS_FALSE {
+            @Override
             public boolean apply(Object obj) {
                 return false;
             }
 
-            @Override // java.lang.Enum
+            @Override
             public String toString() {
                 return "Predicates.alwaysFalse()";
             }
-        }
-
-        /* JADX INFO: renamed from: J4.q$c$c, reason: collision with other inner class name */
-        /* JADX INFO: compiled from: r8-map-id-288452cfc58b8e65a6f3689b191c972162b5af6c7039568f0ae89966c4dd1624 */
-        final enum C8030c extends c {
-            C8030c(String str, int i8) {
-                super(str, i8);
-            }
-
-            @Override // p086J4.InterfaceC1316p
+        },
+        IS_NULL {
+            @Override
             public boolean apply(Object obj) {
                 return obj == null;
             }
 
-            @Override // java.lang.Enum
+            @Override
             public String toString() {
                 return "Predicates.isNull()";
             }
-        }
-
-        /* JADX INFO: renamed from: J4.q$c$d */
-        /* JADX INFO: compiled from: r8-map-id-288452cfc58b8e65a6f3689b191c972162b5af6c7039568f0ae89966c4dd1624 */
-        final enum d extends c {
-            d(String str, int i8) {
-                super(str, i8);
-            }
-
-            @Override // p086J4.InterfaceC1316p
+        },
+        NOT_NULL {
+            @Override
             public boolean apply(Object obj) {
                 return obj != null;
             }
 
-            @Override // java.lang.Enum
+            @Override
             public String toString() {
                 return "Predicates.notNull()";
             }
-        }
+        };
 
-        private c(String str, int i8) {
-            super(str, i8);
-        }
+        public static final c f5188n = ALWAYS_TRUE;
+        public static final c f5189o = ALWAYS_FALSE;
+        public static final c f5190p = IS_NULL;
+        public static final c f5191q = NOT_NULL;
 
-        /* JADX INFO: renamed from: b */
-        private static /* synthetic */ c[] m5678b() {
-            return new c[]{f5188n, f5189o, f5190p, f5191q};
-        }
-
-        public static c valueOf(String str) {
-            return (c) Enum.valueOf(c.class, str);
-        }
-
-        public static c[] values() {
-            return (c[]) f5192r.clone();
-        }
-
-        /* JADX INFO: renamed from: f */
         InterfaceC1316p m5679f() {
             return this;
         }
