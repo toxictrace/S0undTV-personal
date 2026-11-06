@@ -138,64 +138,26 @@ public abstract class AbstractC1403I {
     /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
     /* JADX INFO: renamed from: K4.I$g */
     /* JADX INFO: compiled from: r8-map-id-288452cfc58b8e65a6f3689b191c972162b5af6c7039568f0ae89966c4dd1624 */
-    private static abstract class g implements InterfaceC1306f {
-
-        /* JADX INFO: renamed from: n */
-        public static final g f5847n = new a("KEY", 0);
-
-        /* JADX INFO: renamed from: o */
-        public static final g f5848o = new b("VALUE", 1);
-
-        /* JADX INFO: renamed from: p */
-        private static final /* synthetic */ g[] f5849p = m6450b();
-
-        /* JADX INFO: renamed from: K4.I$g$a */
-        /* JADX INFO: compiled from: r8-map-id-288452cfc58b8e65a6f3689b191c972162b5af6c7039568f0ae89966c4dd1624 */
-        final enum a extends g {
-            a(String str, int i8) {
-                super(str, i8, null);
-            }
-
-            @Override // p086J4.InterfaceC1306f
-            /* JADX INFO: renamed from: f, reason: merged with bridge method [inline-methods] */
+    private enum g implements InterfaceC1306f {
+        KEY {
+            @Override
             public Object apply(Map.Entry entry) {
                 return entry.getKey();
             }
-        }
-
-        /* JADX INFO: renamed from: K4.I$g$b */
-        /* JADX INFO: compiled from: r8-map-id-288452cfc58b8e65a6f3689b191c972162b5af6c7039568f0ae89966c4dd1624 */
-        final enum b extends g {
-            b(String str, int i8) {
-                super(str, i8, null);
-            }
-
-            @Override // p086J4.InterfaceC1306f
-            /* JADX INFO: renamed from: f, reason: merged with bridge method [inline-methods] */
+        },
+        VALUE {
+            @Override
             public Object apply(Map.Entry entry) {
                 return entry.getValue();
             }
-        }
+        };
 
-        private g(String str, int i8) {
-            super(str, i8);
-        }
+        public static final g f5847n = KEY;
+        public static final g f5848o = VALUE;
+        private static final g[] f5849p = m6450b();
 
-        /* JADX INFO: renamed from: b */
-        private static /* synthetic */ g[] m6450b() {
+        private static g[] m6450b() {
             return new g[]{f5847n, f5848o};
-        }
-
-        public static g valueOf(String str) {
-            return (g) Enum.valueOf(g.class, str);
-        }
-
-        public static g[] values() {
-            return (g[]) f5849p.clone();
-        }
-
-        /* synthetic */ g(String str, int i8, AbstractC1404J abstractC1404J) {
-            this(str, i8);
         }
     }
 

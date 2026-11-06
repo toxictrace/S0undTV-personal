@@ -49,7 +49,7 @@ public abstract class AbstractC4295j {
     /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
     /* JADX INFO: renamed from: b5.j$a */
     /* JADX INFO: compiled from: r8-map-id-288452cfc58b8e65a6f3689b191c972162b5af6c7039568f0ae89966c4dd1624 */
-    static final class a {
+    enum a {
         X86_32,
         X86_64,
         ARM_UNKNOWN,
@@ -61,40 +61,25 @@ public abstract class AbstractC4295j {
         ARMV7S,
         ARM64;
 
-
-        /* JADX INFO: renamed from: x */
         private static final Map f20061x;
 
         static {
             HashMap map = new HashMap(4);
             f20061x = map;
-            map.put("armeabi-v7a", new a());
-            map.put("armeabi", new a());
-            map.put("arm64-v8a", new a());
-            map.put("x86", new a());
+            map.put("armeabi-v7a", ARMV7);
+            map.put("armeabi", ARMV6);
+            map.put("arm64-v8a", ARM64);
+            map.put("x86", X86_32);
         }
 
-        private a() {
-            super(str, i);
-        }
-
-        /* JADX INFO: renamed from: f */
         static a m22537f() {
             String str = Build.CPU_ABI;
             if (TextUtils.isEmpty(str)) {
                 C2969g.m13753f().m13760i("Architecture#getValue()::Build.CPU_ABI returned null or empty");
                 return UNKNOWN;
             }
-            a aVar = (a) f20061x.get(str.toLowerCase(Locale.US));
-            return aVar == null ? UNKNOWN : aVar;
-        }
-
-        public static a valueOf(String str) {
-            return (a) Enum.valueOf(a.class, str);
-        }
-
-        public static a[] values() {
-            return (a[]) f20062y.clone();
+            a value = (a) f20061x.get(str.toLowerCase(Locale.US));
+            return value == null ? UNKNOWN : value;
         }
     }
 
@@ -258,7 +243,7 @@ public abstract class AbstractC4295j {
     /* JADX INFO: renamed from: l */
     public static int m22521l() {
         boolean zM22533x = m22533x();
-        ?? r8 = zM22533x;
+        int r8 = zM22533x ? 1 : 0;
         if (m22534y()) {
             r8 = (zM22533x ? 1 : 0) | 2;
         }
