@@ -175,28 +175,24 @@ public class C2651c {
      */
     /* JADX INFO: renamed from: C */
     private void m12491C(float f9, float f10, int i8) {
-        int i9;
-        boolean zM12496d = m12496d(f9, f10, i8, 1);
-        ?? r8 = zM12496d;
+        int flags = 0;
+        if (m12496d(f9, f10, i8, 1)) {
+            flags |= 1;
+        }
         if (m12496d(f10, f9, i8, 4)) {
-            r8 = (zM12496d ? 1 : 0) | 4;
+            flags |= 4;
         }
-        ?? r9 = r8;
         if (m12496d(f9, f10, i8, 2)) {
-            r9 = (r8 == true ? 1 : 0) | 2;
+            flags |= 2;
         }
-        ?? r10 = r9;
         if (m12496d(f10, f9, i8, 8)) {
-            i9 = (r9 == true ? 1 : 0) | 8;
+            flags |= 8;
         }
-        if (r10 == 0) {
-            r10 = i9;
-            return;
+        if (flags != 0) {
+            int[] results = this.f11163i;
+            results[i8] |= flags;
+            this.f11173s.m12532f(flags, i8);
         }
-        r10 = i9;
-        int[] iArr = this.f11163i;
-        iArr[i8] = (iArr[i8] | r10) == true ? 1 : 0;
-        this.f11173s.m12532f(r10, i8);
     }
 
     /* JADX INFO: renamed from: D */
